@@ -104,7 +104,7 @@ export const FinalMarca: React.FC<{ dur: number }> = ({ dur }) => {
   );
 };
 
-/** Subtítulos quemados abajo al centro (Matías 2026-11-28: «sin subtítulos se complica la historia»).
+/** Subtítulos quemados abajo al centro, en la franja oscura debajo de la guarda (Matías 2026-11-28: «sin subtítulos se complica la historia»).
  *  Cada frase queda 8 cuadros más, salvo que ya arranque la siguiente (como el vertical). */
 export const subtituloEn = (e: EscenaTL, t: number) => {
   const j = e.frases.findIndex((fr, k) => t >= fr.from && t < Math.min(fr.from + fr.dur + 8, e.frases[k + 1]?.from ?? Infinity));
@@ -117,8 +117,8 @@ const Subtitulos: React.FC<{ e: EscenaTL; idioma: Idioma }> = ({ e, idioma }) =>
   if (!s || !texto) return null;
   const o = Math.min(interpolate(t, [s.fr.from, s.fr.from + 4], [0, 1], cl), interpolate(t, [s.hasta - 4, s.hasta], [1, 0], cl));
   return (
-    <AbsoluteFill style={{ pointerEvents: 'none', justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 56 }}>
-      <div style={{ maxWidth: 1560, textAlign: 'center', fontFamily: TEXTO, fontWeight: 500, fontSize: 54, lineHeight: 1.22, color: '#FFF8EA', opacity: o, textWrap: 'balance', textShadow: `0 3px 0 ${C.negro}, 0 0 4px ${C.negro}, 0 0 16px rgba(0,0,0,.7)` } as React.CSSProperties}>{texto}</div>
+    <AbsoluteFill style={{ pointerEvents: 'none', justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 16 }}>
+      <div style={{ maxWidth: 1800, textAlign: 'center', fontFamily: TEXTO, fontWeight: 500, fontSize: 46, lineHeight: 1.15, color: '#FFF8EA', opacity: o, textWrap: 'balance', textShadow: `0 3px 0 ${C.negro}, 0 0 4px ${C.negro}, 0 0 16px rgba(0,0,0,.7)` } as React.CSSProperties}>{texto}</div>
     </AbsoluteFill>
   );
 };
