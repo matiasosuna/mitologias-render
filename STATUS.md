@@ -1,12 +1,12 @@
 # Myths on Clay — estado
-_Actualizado 2026-11-28 23:20 UTC_
+_Actualizado 2026-11-29 23:43 UTC_
 
 ## Resumen
 | Qué | Estado |
 | --- | --- |
 | publicar | activado |
-| Última corrida de publicar | en curso · 2026-11-28 23:13 UTC |
-| Último turno registrado | 2026-11-28T22Z |
+| Última corrida de publicar | en curso · 2026-11-29 23:07 UTC |
+| Último turno registrado | 2026-11-29T18Z |
 | Próximos de la cola | griegas-06-gigantomaquia<br>griegas-07-tifon<br>nordicas-06-muralla<br>nordicas-07-tesoros<br>nordicas-08-hijos-loki |
 | "Who is…?" listos | 20 (20 sin publicar en alguna red) |
 
@@ -24,24 +24,24 @@ _Actualizado 2026-11-28 23:20 UTC_
 | Nórdicas | T2 | 8 | 8 | 0 |
 | Nórdicas | T3 | 9 | 5 | 0 |
 | Egipcias | Especial Lords of the Dead | 1 | 0 | 0 |
-| Egipcias | T1 | 11 | 11 | 4 |
+| Egipcias | T1 | 11 | 11 | 5 |
 | Egipcias | T2 | 8 | 8 | 0 |
 | Egipcias | T3 | 11 | 6 | 0 |
 | Hawaianas | Especial Lords of the Dead | 1 | 0 | 0 |
-| Hawaianas | T1 | 12 | 12 | 3 |
+| Hawaianas | T1 | 12 | 12 | 4 |
 | Hawaianas | T2 | 12 | 12 | 0 |
 | Norteamericanas | T1 | 12 | 0 | 0 |
 | Aztecas | T1 | 12 | 0 | 0 |
 | Hindúes | T1 | 12 | 0 | 0 |
 | Maoríes | T1 | 12 | 0 | 0 |
-| Biblia | T1 | 5 | 5 | 3 |
+| Biblia | T1 | 5 | 5 | 4 |
 | Biblia | T2 | 8 | 8 | 0 |
 | Balinesas | T1 | 12 | 0 | 0 |
-| Gnosis | T1 | 11 | 11 | 3 |
+| Gnosis | T1 | 11 | 11 | 4 |
 
 ## Métricas
 | Red | Métricas |
 | --- | --- |
-| YouTube | 53 suscriptores · 58 vistas · 7 videos |
-| Instagram | 111 seguidores · 156 likes · 5208 vistas (28 días) |
+| YouTube | 53 suscriptores · 58 vistas · 19 videos |
+| Instagram | sin datos (token no disponible o sin permiso) |
 | TikTok | sin API |
