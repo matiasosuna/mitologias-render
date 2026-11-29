@@ -90,10 +90,11 @@ test('turno de serie: el próximo de ESA serie que le falta a cada red, estricto
   assert.deepEqual(p('instagram', 'griegas'), ['griegas-02']);
   assert.deepEqual(p('tiktok', 'griegas'), ['griegas-01']); // cada red sigue su propio orden
   assert.deepEqual(p('instagram', 'nordicas'), ['nordicas-01']);
-  assert.deepEqual(p('youtube', 'nordicas'), ['nordicas-02']);
-  assert.deepEqual(p('youtube', 'biblia'), []); // sin episodios de esa serie
-  assert.deepEqual(p('youtube', 'griegas', { listo: (id) => id !== 'griegas-02' }), []); // no listo: espera, no salta al 03
-  assert.deepEqual(p('youtube', 'griegas', { rota: (id) => id !== 'griegas-02' }), ['griegas-03']); // especial: fuera de la rotación
+  assert.deepEqual(p('youtube', 'nordicas'), ['nordicas-02', 'griegas-02']); // YouTube completa el turno con otra serie (2026-11-29)
+  assert.deepEqual(p('youtube', 'biblia'), ['griegas-02', 'nordicas-02']); // sin episodios de esa serie: YouTube usa el lugar con otras
+  assert.deepEqual(p('instagram', 'biblia'), []); // Instagram no
+  assert.deepEqual(p('youtube', 'griegas', { listo: (id) => id !== 'griegas-02' }), ['nordicas-02']); // no listo: espera, no salta al 03 (el lugar va a otra serie)
+  assert.deepEqual(p('youtube', 'griegas', { rota: (id) => id !== 'griegas-02' }), ['griegas-03', 'nordicas-02']); // especial: fuera de la rotación
   assert.deepEqual(planTurno({ cola: c, tiene, plataforma: 'youtube', clase: 'nada', inicio: INICIO }).ids, []);
 });
 
