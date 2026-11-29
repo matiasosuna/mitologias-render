@@ -601,7 +601,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const m = String(e.message ?? e);
     // sin cuota diaria de la API de YouTube (se renueva a medianoche del Pacífico ≈ 21:00 HST): no es una falla,
     // el turno queda pendiente y se reintenta en la corrida siguiente (no pone el job en rojo)
-    if (/exceeded your[\s\S]{0,80}quota|quotaExceeded/.test(m)) { console.log(`YouTube: sin cuota de la API por hoy (${cmd}); se reintenta en la próxima corrida`); process.exit(0); }
+    if (/exceeded your[\s\S]{0,80}quota|quotaExceeded|uploadLimitExceeded/.test(m)) { console.log(`YouTube: frenó YouTube (${m.match(/uploadLimitExceeded|quotaExceeded/)?.[0] ?? 'cuota'}) por hoy (${cmd}); se reintenta en la próxima corrida`); process.exit(0); }
     console.error(m.slice(0, 500)); process.exit(1);
   }
 }
