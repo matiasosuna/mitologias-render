@@ -179,16 +179,6 @@ export function planTurno({ cola, tiene, plataforma, clase: c, listo = () => tru
     const faltan = cola.filter((x) => x.tipo === 'episodio' && serieDe(x.id) === s && rota(x.id) && !antes(plataforma)(x.id));
     const e = faltan[0];
     for (const x of faltan.slice(0, POR_TURNO[plataforma] ?? 1)) { if (!listo(x.id)) break; if (!ahora(x.id)) ids.push(x.id); }
-    // YouTube no deja lugares vacíos (Matías 2026-11-29: «no hiciste uso de nada hoy»): si esta serie no llena el turno,
-    // completa con los próximos listos de las otras series, de a uno por serie y estricto en el orden de cada una.
-    if (plataforma === 'youtube') {
-      const otras = Object.values(SERIE_HST).filter((o) => o !== s).map((o) => {
-        const f = cola.filter((x) => x.tipo === 'episodio' && serieDe(x.id) === o && rota(x.id) && !antes(plataforma)(x.id));
-        const k = f.findIndex((x) => !listo(x.id));
-        return k < 0 ? f : f.slice(0, k);
-      });
-      for (let k = 0; k < 3; k++) for (const f of otras) if (f[k] && ids.length < POR_TURNO.youtube && !ahora(f[k].id) && !ids.includes(f[k].id)) ids.push(f[k].id);
-    }
     // espera: el episodio al que le toca pero no está listo (nube.mjs dice por qué: p. ej. «esperando revisión»)
     return { ids, parejo, punteros, lider, espera: e && !listo(e.id) ? e.id : null };
   }

@@ -57,17 +57,6 @@ lista('src/motor/fondosGnosis.tsx', 'ELEMENTOS_GNOSIS').forEach((x) => ELEMS.add
 [...readFileSync('src/motor/elencoGnosis.tsx', 'utf8').split('export const ELENCO_GNOSIS')[1].split('export const NOMBRE_EN_GNOSIS')[0].matchAll(/^\s{2}(\w+): /gm)].forEach((m) => elenco.add(m[1]));
 const P = { fondo: 0.45, medio: 0.75, frente: 1 };
 
-/** Por frase de la escena: si hay algún actor en pantalla (entre su «aparece»/«entra» y su «sale»/«desaparece»). */
-export function frasesConActores(esc) {
-  const n = esc.frases.length, vis = new Array(n).fill(false);
-  for (const a of esc.actores ?? []) {
-    const ps = a.pasos ?? [], ini = ps.find((p) => /^(aparece|entra)/.test(p.hace)), fin = ps.find((p) => /^(sale|desaparece)/.test(p.hace));
-    const de = ini ? ini.en : 0, ha = fin ? fin.en : n;
-    for (let i = 0; i < n; i++) if (i + 0.5 >= de && i < ha) vis[i] = true;
-  }
-  return vis;
-}
-
 const avisos = [];
 const av = (esc, msg) => avisos.push(`[${esc}] ${msg}`);
 // Shorts "Who is…?" (BRIEF-QUIEN.md): personaje oficial, nombre y subtítulo del cartel de apertura.
@@ -88,14 +77,7 @@ ESCENAS.forEach((esc, i) => {
   (esc.rotulos ?? []).forEach((r) => { if (r.y < 160 || r.y > 770) av(esc.id, `rótulo "${r.texto}" fuera de la ventana (y=${r.y})`); if (typeof r.texto === "string" && /[A-Za-z]/.test(r.texto)) av(esc.id, `rótulo "${r.texto}" sin traducir: usar {es,pt,en}`); });
   const cam = esc.camara ?? {}, de = cam.de ?? 0, a = cam.a ?? de;
   const camEn = (frase) => de + (a - de) * Math.min(1, Math.max(0, (frase + 0.5) / n));
-  if ((esc.actores ?? []).length === 0 && g.serie !== 'biblia' && g.serie !== 'gnosticas' && !esc.vacia) av(esc.id, 'escena sin actores'); // Biblia y Gnosis: Dios / el Espíritu Invisible es solo luz; hay escenas sin figuras
-  // Escenas vacías (Matías 2026-11-29: «muchas escenas vacías… agregá personajes, salvo que sea realmente de escena vacía»):
-  // 2+ frases sin nadie en pantalla. Se arregla poniendo a los personajes de los que habla la frase; `"vacia": true` en la
-  // escena solo cuando de verdad no existe nadie todavía (antes de la creación).
-  if ((esc.actores ?? []).length && g.serie !== 'biblia' && g.serie !== 'gnosticas' && !esc.vacia) {
-    const vis = frasesConActores(esc), sin = vis.filter((v) => !v).length;
-    if (sin >= 2) av(esc.id, `${sin} de ${n} frases sin personajes en pantalla (agregar a los de los que habla la frase)`);
-  }
+  if ((esc.actores ?? []).length === 0 && g.serie !== 'biblia' && g.serie !== 'gnosticas') av(esc.id, 'escena sin actores'); // Biblia y Gnosis: Dios / el Espíritu Invisible es solo luz; hay escenas sin figuras
   (esc.actores ?? []).forEach((ac) => {
     if (!elenco.has(ac.como ?? ac.id)) av(esc.id, `"${ac.como ?? ac.id}" no está en el elenco (se dibuja un hombre genérico)`);
     let x = ac.x, visible = 0;
