@@ -36,6 +36,12 @@ Estas reglas mandan sobre cualquier otra guía de guion (BRIEF-GUION, RUTINA, ES
    test/sin-anuncio.test.mjs).
 10. **Citas solo si se entienden.** Una cita del texto va seguida de lo que quiere decir, en palabras simples, si no
     es obvia.
+11. **Nada de escenas vacías (Matías 2026-11-29).** Él dijo: «había muchas escenas que estaban vacías… agregá
+    personajes, salvo que sea realmente de escena vacía». Mientras la voz habla de alguien, ese alguien está en
+    pantalla haciendo lo que se cuenta (del elenco, con su `como` oficial). Solo queda vacía si de verdad no existe
+    nadie todavía (antes de la creación): esa escena lleva `"vacia": true`. `motor-revisar` avisa «escena sin actores» y
+    «N de M frases sin personajes en pantalla»; sin esos avisos no se marca. Mitos solamente (Biblia y Gnosis: Dios es
+    luz, nunca figura).
 
 ## Antes de dar por terminado un guion
 Leé todas las frases `en` seguidas, como las va a escuchar Matías, y preguntate:
