@@ -21,7 +21,7 @@ import { ganchoParte } from './titulos.mjs';
 import { viejosDeArchivo } from './legacy.mjs';
 import {
   HORAS_UTC, clase, construirCola, actualizarCola, tieneYouTube, tieneInstagram, tieneTiktok,
-  planTurno, estadoCola, limitar, usadas24h, esQuien, esShort, PLATAFORMAS, MAX_ALCANZAR, MAX_TIKTOK_FRENADO, TOPE_24H, TOPE_COLA_BUFFER,
+  planTurno, SERIE_HST, estadoCola, limitar, usadas24h, esQuien, esShort, PLATAFORMAS, MAX_ALCANZAR, MAX_TIKTOK_FRENADO, TOPE_24H, TOPE_COLA_BUFFER,
   horizontalTurno, claveHorizontal, esBiblia, ACTIVAS, proximosSerie, YT_DESDE,
 } from './cola.mjs';
 import { tituloQuienHorizontal, listaQuien, mitologiaEn } from '../lib/quien.mjs';
@@ -526,6 +526,20 @@ async function turno(p, probar = false) {
   }, probar);
 }
 
+/** Turnos que Instagram perdió (2026-11-30: permiso de Meta caído desde el 29): publica YA el próximo episodio de cada serie
+ *  pedida, estricto en orden y fuera del calendario (no marca turnos). Por turno no se puede: si la serie ya publicó después
+ *  del inicio de ese turno viejo, planTurno lo da por hecho. Se pide a mano: publicar.yml › recuperar_ig. */
+export function planRecuperar({ cola, tiene, serie, listo, rota }) {
+  if (!Object.values(SERIE_HST).includes(serie)) throw new Error(`serie desconocida: ${serie}`);
+  return planTurno({ cola, tiene, plataforma: 'instagram', clase: `serie:${serie}`, listo, rota }); // sin inicio: todo lo publicado cuenta
+}
+function recuperarIG(serie, probar) {
+  const d = datos(), plan = planRecuperar({ cola: d.cola, tiene: d.tiene, serie, listo: listoPara('instagram', d.listo), rota: rotaCon(d.titulos) });
+  const ids = limitar(plan.ids, () => 1, usadas24h(d.igH, Date.now()), TOPE_24H.instagram);
+  console.log(`instagram · recuperar ${serie} · toca: ${ids.join(' ') || (plan.espera ? `nada (espera ${plan.espera})` : 'nada')}`);
+  if (!probar) for (const id of ids) itemIG(id);
+}
+
 // ── una vez por turno
 const TURNOS = 'out/turnos.json';
 async function unaVez(paso, fn, probar = false) {
@@ -594,9 +608,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const ids = ['youtube', 'instagram'].flatMap((p) => proximosSerie({ cola: d.cola, tiene: d.tiene[p], rota: rotaCon(d.titulos), n }));
       console.log([...new Set(ids)].filter((id) => !claro(id)).join('\n')); }
     else if (cmd === 'turno') await turno(pos[0], a.includes('--probar'));
+    else if (cmd === 'recuperar') recuperarIG(pos[0], a.includes('--probar'));
     else if (cmd === 'adelantar') await adelantar();
     else if (cmd === 'sembrar') sembrar(max);
-    else throw new Error('uso: node scripts/nube.mjs cola|plan|turno <youtube|instagram|tiktok>|adelantar|sembrar');
+    else throw new Error('uso: node scripts/nube.mjs cola|plan|turno <youtube|instagram|tiktok>|recuperar <serie>|adelantar|sembrar');
   } catch (e) {
     const m = String(e.message ?? e);
     // sin cuota diaria de la API de YouTube (se renueva a medianoche del Pacífico ≈ 21:00 HST): no es una falla,

@@ -28,6 +28,9 @@ on:
         description: 'Instagram desde cero: registro a [] (respaldo + borrados.json, scripts/instagram-reiniciar.mjs)'
         type: boolean
         default: false
+      recuperar_ig:
+        description: 'Instagram, turnos perdidos: series separadas por espacio (p. ej. "griegas nordicas griegas"); publica el próximo episodio de cada una'
+        required: false
 concurrency:
   group: publicar
   cancel-in-progress: false
@@ -125,6 +128,21 @@ jobs:
         continue-on-error: true
         run: scripts/estado-subir.sh
 
+      # a mano (input recuperar_ig): guarda el estado después de cada una, así un corte no hace repetir lo publicado
+      - name: Instagram, turnos perdidos
+        id: rec
+        if: inputs.recuperar_ig != ''
+        continue-on-error: true
+        env:
+          SERIES: ${{ inputs.recuperar_ig }}
+        run: |
+          mal=0
+          for s in $SERIES; do
+            node scripts/nube.mjs recuperar "$s" || mal=1
+            scripts/estado-subir.sh || { echo "sin estado guardado: se corta para no repetir"; exit 1; }
+          done
+          exit $mal
+
       - name: TikTok (Buffer)
         id: tk
         if: false
@@ -148,7 +166,7 @@ jobs:
       - name: resultado
         if: always()
         run: |
-          echo "youtube=${{ steps.yt.outcome }} instagram=${{ steps.ig.outcome }} tiktok=${{ steps.tk.outcome }} estado=${{ steps.e1.outcome }}/${{ steps.e2.outcome }}/${{ steps.e3.outcome }}"
-          for o in "${{ steps.yt.outcome }}" "${{ steps.ig.outcome }}" "${{ steps.tk.outcome }}" "${{ steps.e1.outcome }}" "${{ steps.e2.outcome }}" "${{ steps.e3.outcome }}"; do
+          echo "youtube=${{ steps.yt.outcome }} instagram=${{ steps.ig.outcome }} recuperar=${{ steps.rec.outcome }} tiktok=${{ steps.tk.outcome }} estado=${{ steps.e1.outcome }}/${{ steps.e2.outcome }}/${{ steps.e3.outcome }}"
+          for o in "${{ steps.yt.outcome }}" "${{ steps.ig.outcome }}" "${{ steps.rec.outcome }}" "${{ steps.tk.outcome }}" "${{ steps.e1.outcome }}" "${{ steps.e2.outcome }}" "${{ steps.e3.outcome }}"; do
             [ "$o" = success ] || [ "$o" = skipped ] || exit 1 # skipped = YouTube/TikTok parados (2026-11-24)
           done

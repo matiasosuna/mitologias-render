@@ -282,3 +282,13 @@ test('Biblia (cuando vuelva): 1 capítulo por día a las 12 HST, en orden, sin m
 test('Biblia en pausa (2026-10-24): ningún turno del día es de la Biblia', () => {
   assert.ok(!HORAS_UTC.some((h) => clase(h) === 'biblia'));
 });
+
+test('recuperar Instagram: el próximo de la serie aunque la serie haya publicado recién; estricto en orden', async () => {
+  const { planRecuperar } = await import('../scripts/nube.mjs');
+  const cola = ['griegas-01-a', 'griegas-02-b', 'griegas-08-c'].map((id) => ({ id, tipo: 'episodio' }));
+  const tiene = { youtube: new Map(), instagram: new Map([['griegas-01-a', Date.now()]]), tiktok: new Map() };
+  const b = { cola, tiene, serie: 'griegas', listo: () => true, rota: () => true };
+  assert.deepEqual(planRecuperar(b).ids, ['griegas-02-b']);
+  assert.deepEqual(planRecuperar({ ...b, listo: (id) => id !== 'griegas-02-b' }).ids, []); // no saltea
+  assert.throws(() => planRecuperar({ ...b, serie: 'x' }), /serie desconocida/);
+});
