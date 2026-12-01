@@ -79,7 +79,7 @@ if (horizontal) {
   // con gancho narrado (lib/marco.mjs) la voz ya arranca en el cuadro 0: sin cartel adelante
   const cg = resto.includes('--probar') || resto.includes('--sin-gancho') || tieneGancho(g) ? null
     : await conGancho(id).catch((e) => { console.log(`cartel gancho: ${String(e.message).slice(0, 200)} (se sube sin cartel)`); return null; });
-  if (cg) { archivo = cg.archivo; srtDe = (l) => cg.srt[l] ?? join(out, `${id}.${l}.srt`); console.log('cartel gancho: ok'); }
+  if (cg) { archivo = cg.archivo; srtDe = (l) => cg.srt[l] ?? join(out, `${id}.${l}.srt`); console.log(`cartel gancho: ok (${cg.seg} s)`); }
   add('title', meta.titulo);
   // "Previous episode" = título del episodio anterior de la misma serie
   const prev = Object.keys(ids).length && (() => { const fs = JSON.parse(execFileSync('ls', ['src/videos']).toString().split('\n').filter(Boolean).map((d) => JSON.stringify(d)).join(',').replace(/^/, '[').replace(/$/, ']')); const d = fs.find((x) => x.startsWith(g.serie + '-' + String(Number(g.numero) - 1).padStart(2, '0'))); return d ? JSON.parse(readFileSync(join('src/videos', d, 'guion.json'), 'utf8')).titulo.en : null; })();
@@ -122,7 +122,8 @@ if (resto.includes('--api')) {
   console.log(`subido: https://youtu.be/${vid}`);
   const lista = val('youtube_playlist_id')[0];
   if (lista) console.log(yt('agregar', lista, vid));
-  if (!nShort && !nativo) for (const [l, nombre] of [['en', 'English'], ['es', 'Español']]) {
+  // --sin-subtitulos (nube.mjs, 2026-12-01): los dos .srt gastan ~800 de las 10.000 unidades por día; se ponen después (completarYT)
+  if (!nShort && !nativo && !resto.includes('--sin-subtitulos')) for (const [l, nombre] of [['en', 'English'], ['es', 'Español']]) {
     const srt = srtDe(l);
     if (existsSync(srt)) try { console.log(yt('subtitulos', vid, srt, l, nombre)); } catch (e) { console.log(`subtítulos ${l}: ${String(e.message).slice(0, 200)}`); }
   }

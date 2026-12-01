@@ -19,6 +19,8 @@ import { join, dirname, basename } from 'node:path';
 import { tmpdir } from 'node:os';
 import { ganchoParte } from './titulos.mjs';
 import { viejosDeArchivo } from './legacy.mjs';
+import { SEG_GANCHO, desplazarSrt } from './gancho-horizontal.mjs';
+import { tieneGancho } from '../lib/marco.mjs';
 import {
   HORAS_UTC, clase, construirCola, actualizarCola, tieneYouTube, tieneInstagram, tieneTiktok,
   planTurno, SERIE_HST, estadoCola, limitar, usadas24h, esQuien, esShort, PLATAFORMAS, MAX_ALCANZAR, MAX_TIKTOK_FRENADO, TOPE_24H, TOPE_COLA_BUFFER,
@@ -112,9 +114,20 @@ export function huella(id) {
 export const leerLista = (archivo) => (existsSync(archivo) ? readFileSync(archivo, 'utf8').split('\n').map((s) => s.trim()).filter(Boolean) : []);
 /** Miniaturas que YouTube rechazó (límite): registro solo-agregar con estado pendiente | ok, por video. */
 export function miniaturasPendientes(reg) {
+  reg = reg.filter((r) => !r.tipo); // las de tipo 'lista' | 'subtitulos' son de completarYT
   const ok = new Set(reg.filter((r) => r.estado === 'ok').map((r) => r.video));
   return [...new Map(reg.filter((r) => r.estado === 'pendiente' && !ok.has(r.video)).map((r) => [r.video, r])).values()];
 }
+/** Lo que falta completar en YouTube ('lista' | 'subtitulos'), por video, en el orden en que quedó pendiente. Mismo registro
+ *  solo-agregar que las miniaturas. */
+export function completarPendientes(reg, tipo) {
+  const mias = reg.filter((r) => r.tipo === tipo), ok = new Set(mias.filter((r) => r.estado === 'ok').map((r) => r.video));
+  return [...new Map(mias.filter((r) => r.estado === 'pendiente' && !ok.has(r.video)).map((r) => [r.video, r])).values()];
+}
+/** Subtítulos (CC) por 24 h y por corrida: ~900 unidades cada video; lo demás de la cuota queda para subir episodios. */
+export const TOPE_CC = { dia: 7, corrida: 3 };
+/** Cuántos subtítulos se pueden poner ahora. */
+export const cupoCC = (reg, ahora = Date.now()) => Math.max(0, Math.min(TOPE_CC.corrida, TOPE_CC.dia - reg.filter((r) => r.tipo === 'subtitulos' && r.estado === 'ok' && ahora - Date.parse(r.fecha) < 864e5).length));
 /** Título con el que subir.mjs sube un Short nativo (sirve para no subirlo dos veces). */
 export const tituloShortYT = (guion) => `${guion.gancho.en} #Shorts`;
 /** Busca un título en la salida de `youtube-api.mjs videos` (id \t estado \t título). */
@@ -354,7 +367,7 @@ const MINIS = 'out/miniaturas-youtube.json';
 const nuevosYT = () => new Set(leerJSON(API, []).filter((h) => h.video && (Date.parse(h.fecha) || 0) >= Date.parse(YT_DESDE)).map((h) => h.video));
 /** El listado del canal sin los videos archivados (privados de antes de YT_DESDE): así un título viejo no frena la subida nueva. */
 export function sinArchivados(listado, viejos) { return listado.split('\n').filter((l) => !viejos.has(l.split('\t')[0])).join('\n'); }
-const archivadosYT = () => { const n = nuevosYT(); return new Set([...leerJSON(API, []).map((h) => h.video), ...Object.values(leerJSON(IDS, {}))].filter((v) => v && !n.has(v))); };
+const archivadosYT = () => { const n = nuevosYT(); return new Set([...leerJSON(API, []).map((h) => h.video), ...Object.values(leerJSON(IDS, {}))].filter((v) => v && !n.has(v)).concat(leerJSON('out/borrados.json', []))); }; // + lo archivado en borrados.json: si no, su título «ya estaba» y saltea el nuevo (Griegas E10, 2026-12-01)
 function publicarPrivados() {
   const n = nuevosYT(), ids = [...new Set(Object.values(leerJSON(IDS, {})).filter((v) => v && n.has(v)))]; // nunca los archivados
   if (!ids.length) return;
@@ -397,20 +410,60 @@ function episodioYT(id, titulo, extra = []) {
   };
   const listado = sinArchivados(execFileSync('node', ['scripts/youtube-api.mjs', 'videos'], { encoding: 'utf8', maxBuffer: 1 << 24 }), archivadosYT());
   const previo = buscarTitulo(listado, titulo);
-  if (previo) { anotar(previo, 'ya estaba en el canal'); return console.log(`YouTube: ${id} ya estaba: https://youtu.be/${previo}`); }
+  const falta = (video, tipo, mas = {}) => { const m = leerJSON(MINIS, []); m.push({ id, video, ...(tipo ? { tipo } : {}), estado: 'pendiente', fecha: new Date().toISOString(), ...mas }); writeFileSync(MINIS, JSON.stringify(m, null, 1)); };
+  // subido en una corrida que se cortó: se completa lo que pueda faltarle (completarYT mira antes de poner)
+  if (previo) {
+    anotar(previo, 'ya estaba en el canal');
+    if (!leerJSON(MINIS, []).some((m) => m.video === previo && m.tipo)) { falta(previo, null); falta(previo, 'lista'); falta(previo, 'subtitulos', { seg: segCartel(id) }); }
+    return console.log(`YouTube: ${id} ya estaba: https://youtu.be/${previo}`);
+  }
   if (!asegurarEpisodio(id)) throw new Error(`no hay video de ${id}`);
-  const r = spawnSync('node', ['scripts/subir.mjs', id, '--api', ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });
+  const r = spawnSync('node', ['scripts/subir.mjs', id, '--api', '--sin-subtitulos', ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });
   const salida = `${r.stdout}\n${r.stderr}`;
   const video = salida.match(/subido: https:\/\/youtu\.be\/(\S+)/)?.[1];
   if (video) {
     anotar(video);
+    falta(video, 'subtitulos', { seg: Number(salida.match(/cartel gancho: ok \(([\d.]+) s\)/)?.[1] ?? 0) });
+    if (!/agregado /.test(salida)) falta(video, 'lista');
     if (!/miniatura ok/.test(salida)) {
-      const m = leerJSON(MINIS, []); m.push({ id, video, estado: 'pendiente', fecha: new Date().toISOString() }); writeFileSync(MINIS, JSON.stringify(m, null, 1));
+      falta(video, null);
       console.log(`miniatura pendiente: ${id} (se reintenta en las próximas corridas)`);
     }
   }
   if (r.status !== 0 || !video) throw errorYT(id, salida);
   console.log(`YouTube: ${id} https://youtu.be/${video}`);
+}
+/** Segundos que el cartel gancho corre los .srt (subir.mjs). */
+const segCartel = (id) => (tieneGancho(guion(id)) ? 0 : SEG_GANCHO);
+/** Pone lo que les falte a los videos ya subidos. 'lista' (51 unidades) antes de subir; 'subtitulos' (~900) al final del turno,
+ *  solo si no queda nada listo por subir y con cupo (cupoCC). Si YouTube frena o algo falla, sigue en la próxima corrida. */
+function completarYT(tipo, cuantos = Infinity) {
+  for (const p of completarPendientes(leerJSON(MINIS, []), tipo).slice(0, cuantos)) {
+    try {
+      let args;
+      if (tipo === 'lista') {
+        execFileSync('node', ['scripts/youtube-meta.mjs', p.id], { stdio: 'ignore' });
+        const lista = leerJSON('src/videos/listas.json', {})[leerJSON(join('out', p.id, 'youtube.json'), {}).lista];
+        args = [lista ?? '-'];
+      } else {
+        asegurarEpisodio(p.id);
+        const srts = ['en', 'es'].map((l) => {
+          const f = rutaLocal(p.id, `srt-${l}`), o = `${f}.yt.srt`;
+          if (!existsSync(f)) throw new Error(`falta ${f}`);
+          writeFileSync(o, desplazarSrt(readFileSync(f, 'utf8'), (p.seg ?? 0) * 1000));
+          return `${l}=${o}`;
+        });
+        args = ['-', ...srts];
+      }
+      const s = execFileSync('node', ['scripts/youtube-api.mjs', 'completar', p.video, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+      const m = leerJSON(MINIS, []); m.push({ id: p.id, video: p.video, tipo, estado: 'ok', fecha: new Date().toISOString() }); writeFileSync(MINIS, JSON.stringify(m, null, 1));
+      console.log(`YouTube completado (${tipo}) ${p.id}: ${s.replace(/\n/g, ' · ') || 'sin lista'}`);
+    } catch (e) {
+      const t = `${e.stderr ?? ''}${e.message}`;
+      console.log(`YouTube completar (${tipo}) ${p.id}: ${t.match(/quotaExceeded|exceeded your/)?.[0] ?? t.slice(0, 200)}; sigue en la próxima corrida`);
+      if (/quotaExceeded|exceeded your/.test(t)) return;
+    }
+  }
 }
 /** Id de la lista "<Mitología>: Who's Who": la de listas.json o, la primera vez (justo antes de subir el primer video),
  *  la crea en YouTube (youtube-api.mjs lista crea o encuentra por título) y la guarda en listas.json (rama estado). */
@@ -497,6 +550,7 @@ async function turno(p, probar = false) {
     if (antes && (await borrarCanal(antes))) return console.log('YouTube: el borrado del canal sigue en la próxima corrida; no se sube nada en este turno');
     reintentarMiniaturas();
     publicarPrivados();
+    completarYT('lista');
   }
   await unaVez(`cola-${p}`, async () => { // clave propia: no choca con los pasos del calendario viejo
     const d = datos(), plan = planDe(p, d);
@@ -524,6 +578,8 @@ async function turno(p, probar = false) {
       }
     }
   }, probar);
+  // los subtítulos, con la cuota que sobra: solo si no queda ningún episodio listo por subir
+  if (p === 'youtube' && !probar && !planDe('youtube', datos(), new Date(Date.now() + 864e5)).ids.length) completarYT('subtitulos', cupoCC(leerJSON(MINIS, [])));
 }
 
 /** Turnos que Instagram perdió (2026-11-30: permiso de Meta caído desde el 29): publica YA el próximo episodio de cada serie

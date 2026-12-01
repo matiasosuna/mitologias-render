@@ -146,6 +146,26 @@ else if (cmd === 'videos') {
   const [playlistId, videoId] = a;
   await api('POST', '/playlistItems', { query: { part: 'snippet' }, json: { snippet: { playlistId, resourceId: { kind: 'youtube#video', videoId } } } });
   console.log(`agregado ${videoId} → ${playlistId}`);
+} else if (cmd === 'completar') {
+  // Lo que le falte a un video ya subido: estar en su lista ('-' = sin lista) y los subtítulos dados (idioma=archivo). No repite
+  // nada: mira antes. Cuesta 1 + 50 (lista) y 50 + 400 por idioma que falte.
+  const [video, lista, ...srts] = a;
+  if (lista && lista !== '-') {
+    const ya = await api('GET', '/playlistItems', { query: { part: 'id', playlistId: lista, videoId: video } });
+    if (!ya.items.length) await api('POST', '/playlistItems', { query: { part: 'snippet' }, json: { snippet: { playlistId: lista, resourceId: { kind: 'youtube#video', videoId: video } } } });
+    console.log(`lista ok: ${video}${ya.items.length ? ' (ya estaba)' : ''}`);
+  }
+  if (srts.length) {
+    const previos = (await api('GET', '/captions', { query: { part: 'snippet', videoId: video } })).items.filter((c) => c.snippet.trackKind !== 'asr').map((c) => c.snippet.language);
+    for (const x of srts) {
+      const [idioma, archivo] = x.split('=');
+      if (!previos.includes(idioma)) {
+        const { cuerpo, tipo } = multipart({ snippet: { videoId: video, language: idioma, name: { en: 'English', es: 'Español' }[idioma] ?? '', isDraft: false } }, readFileSync(archivo), 'application/octet-stream');
+        await api('POST', 'https://www.googleapis.com/upload/youtube/v3/captions', { query: { part: 'snippet', uploadType: 'multipart' }, cuerpo, tipo });
+      }
+      console.log(`subtítulos ok: ${video} ${idioma}${previos.includes(idioma) ? ' (ya estaban)' : ''}`);
+    }
+  }
 } else if (cmd === 'listas') {
   const mias = await api('GET', '/playlists', { query: { part: 'snippet', mine: 'true', maxResults: '50' } });
   const mapa = Object.fromEntries(mias.items.map((p) => [p.snippet.title, p.id]));

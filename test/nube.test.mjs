@@ -59,6 +59,18 @@ test('miniaturas pendientes: registro solo-agregar', () => {
   assert.deepEqual(miniaturasPendientes([]), []);
 });
 
+test('YouTube a completar: aparte de las miniaturas, y subtítulos con cupo', async () => {
+  const { completarPendientes, cupoCC, TOPE_CC } = await import('../scripts/nube.mjs');
+  const reg = [{ id: 'a', video: 'A', tipo: 'lista', estado: 'pendiente' }, { id: 'a', video: 'A', tipo: 'subtitulos', estado: 'pendiente', seg: 2 }, { id: 'a', video: 'A', estado: 'pendiente' }, { id: 'a', video: 'A', tipo: 'lista', estado: 'ok' }];
+  assert.deepEqual(completarPendientes(reg, 'lista'), []);
+  assert.deepEqual(completarPendientes(reg, 'subtitulos').map((r) => [r.video, r.seg]), [['A', 2]]);
+  assert.deepEqual(miniaturasPendientes(reg).map((r) => r.video), ['A']); // la lista 'ok' no cuenta como miniatura puesta
+  const ahora = Date.now(), hechos = (n) => Array.from({ length: n }, (_, i) => ({ video: `v${i}`, tipo: 'subtitulos', estado: 'ok', fecha: new Date(ahora - 36e5).toISOString() }));
+  assert.equal(cupoCC([], ahora), TOPE_CC.corrida);
+  assert.equal(cupoCC(hechos(TOPE_CC.dia), ahora), 0);
+  assert.equal(cupoCC(hechos(TOPE_CC.dia + 2), ahora), 0);
+});
+
 test('assets del episodio largo', () => {
   assert.equal(nombreAsset('h-05-c', 'horizontal'), 'h-05-c.horizontal.mp4');
   assert.equal(rutaLocal('h-05-c', 'horizontal'), 'out/h-05-c/h-05-c.en.mp4');
