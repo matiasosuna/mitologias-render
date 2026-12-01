@@ -11,7 +11,6 @@ import { FranjaPahari } from './pahari';
 import { FranjaKamasan } from './kamasan';
 import { CabeceraGnosis } from './gnosis';
 import { FranjaMaori } from './kowhaiwhai';
-import { tamTitulo } from '../../lib/titulo-portada.mjs';
 
 /** Un personaje de la miniatura: clave del elenco ("odin") o props sueltas. */
 const ficha = (x: unknown): Record<string, unknown> => typeof x === 'string' ? ((ELENCO[x] as { p?: Record<string, unknown> })?.p ?? {}) : (x as Record<string, unknown>);
@@ -42,7 +41,7 @@ export const Miniatura: React.FC<{ titulo: string; numero: string; heroe: unknow
       </svg>
       <AbsoluteFill style={{ left: 640, width: 610, justifyContent: 'center', color: runas ? C.negro : C.crema, textShadow: runas ? `0 5px 0 ${C.blanco}` : `0 6px 0 ${C.negro}, 0 0 30px rgba(0,0,0,.5)` }}>
         <div style={{ fontFamily: TITULO, fontWeight: 700, fontSize: 40, letterSpacing: 6, color: runas ? C.purpura : C.negro, textShadow: 'none' }}>{etiqueta ?? <>{natural ? 'CHAPTER ' : gnosis ? 'GNOSIS · EP ' : kamasan ? 'BALINESE · EP ' : maori ? 'MĀORI · EP ' : pahari ? 'HINDU · EP ' : codice ? 'AZTEC · EP ' : pintado ? 'NATIVE AMERICAN · EP ' : <>{kapa ? 'HAWAIIAN · ' : papiro ? 'EGYPTIAN · ' : runas ? 'NORSE · ' : ''}EPISODE </>}{numero}</>}</div>
-        <div style={{ fontFamily: TITULO, fontWeight: 700, fontSize: tamTitulo(titulo), lineHeight: 1.02, marginTop: 10 }}>{titulo}</div>
+        <div style={{ fontFamily: TITULO, fontWeight: 700, fontSize: 92, lineHeight: 1.02, marginTop: 10 }}>{titulo}</div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
