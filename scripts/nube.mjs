@@ -442,6 +442,7 @@ function completarYT(tipo, cuantos = Infinity) {
     try {
       let args;
       if (tipo === 'lista') {
+        mkdirSync(join('out', p.id), { recursive: true }); // youtube-meta escribe out/<id>/youtube.json
         execFileSync('node', ['scripts/youtube-meta.mjs', p.id], { stdio: 'ignore' });
         const lista = leerJSON('src/videos/listas.json', {})[leerJSON(join('out', p.id, 'youtube.json'), {}).lista];
         args = [lista ?? '-'];
