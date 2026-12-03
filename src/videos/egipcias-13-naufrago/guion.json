@@ -28,20 +28,20 @@
       },
       "frases": [
         {
-          "es": "La última vez, un mago le devolvió la cabeza a un ganso, y Khufu supo de tres reyes por venir.",
-          "en": "Last time, a magician reattached a goose's head, and Khufu heard about three kings to come."
+          "es": "Este es un cuento del antiguo Egipto sobre un noble y su sirviente.",
+          "en": "This is an ancient Egyptian tale about a nobleman and his servant."
         },
         {
-          "es": "Ahora dejamos el palacio y vamos al mar. Este cuento tiene casi cuatro mil años.",
-          "en": "Now we leave the palace and go to sea. This tale is almost four thousand years old."
+          "es": "Tiene casi cuatro mil años. Empieza en un barco que vuelve a Egipto.",
+          "en": "It is almost four thousand years old. It begins on a ship sailing home to Egypt."
         },
         {
-          "es": "Lo cuenta un papiro que hoy está en un museo de Rusia. Empieza en un barco que vuelve a Egipto.",
-          "en": "A papyrus in a museum in Russia tells it. It begins on a ship sailing home to Egypt."
+          "es": "A bordo va un noble. El faraón, el rey de Egipto, lo mandó a una misión, y fracasó.",
+          "en": "On board is a nobleman. The pharaoh, the king of Egypt, sent him on a mission, and it failed."
         },
         {
-          "es": "A bordo va un noble. Su misión para el faraón ha fracasado, y teme presentarse ante el rey.",
-          "en": "On board is a nobleman. His mission for the pharaoh has failed, and he is afraid to face the king."
+          "es": "Tiene miedo de presentarse ante el rey.",
+          "en": "He is afraid to face the king."
         },
         {
           "es": "Su sirviente intenta animarlo. «¡Señor, alégrese! Ya estamos en casa. Déjeme contarle lo que me pasó.»",
@@ -63,28 +63,6 @@
       ],
       "actores": [
         {
-          "id": "ganso",
-          "como": "aguila",
-          "x": 450,
-          "y": 735,
-          "escala": 0.8,
-          "props": {
-            "color": "#F4EFE2",
-            "aleteo": false
-          },
-          "rotulo": "",
-          "pasos": [
-            {
-              "en": 0,
-              "hace": "aparece"
-            },
-            {
-              "en": 1,
-              "hace": "desaparece"
-            }
-          ]
-        },
-        {
           "id": "oficial",
           "como": "aldeano_egipcio_c_oficial",
           "x": 1180,
@@ -96,7 +74,7 @@
           "rotulo": "THE NOBLEMAN",
           "pasos": [
             {
-              "en": 2.3,
+              "en": 0.3,
               "hace": "aparece"
             },
             {
@@ -113,7 +91,7 @@
           "rotulo": "THE SERVANT",
           "pasos": [
             {
-              "en": 2.6,
+              "en": 0.5,
               "hace": "aparece"
             },
             {
@@ -587,8 +565,8 @@
       },
       "frases": [
         {
-          "es": "Si una serpiente gigante de oro te preguntara quién eres, ¿qué le dirías? Cuéntanos en los comentarios.",
-          "en": "If a giant golden serpent asked who you were, what would you say? Tell us in the comments."
+          "es": "La serpiente esperó una respuesta. Al fin el marinero encontró su voz.",
+          "en": "The serpent waited for an answer. At last the sailor found his voice."
         },
         {
           "es": "Al fin el marinero encontró su voz. Le contó a la serpiente del barco, la tormenta y sus amigos perdidos.",
@@ -1263,12 +1241,12 @@
           "en": "He meant: it is no use cheering up a man who will be punished. And there the papyrus ends."
         },
         {
-          "es": "¿Quién tenía razón, el marinero o el noble? Cuéntanos en los comentarios.",
-          "en": "Who was right, the sailor or the nobleman? Tell us in the comments."
+          "es": "Así el cuento del sirviente terminó bien, pero el noble seguía temiendo la ira del rey.",
+          "en": "So the servant's tale ended well, but the nobleman still feared the king's anger."
         },
         {
-          "es": "La próxima vez, otro viajero huye de Egipto y vive años entre extraños. Es La historia de Sinuhé.",
-          "en": "Next time, another traveler runs away from Egypt and lives for years among strangers. It is The Story of Sinuhe."
+          "es": "¿Quién tenía razón, el marinero o el noble? Cuéntanos en los comentarios.",
+          "en": "Who was right, the sailor or the nobleman? Tell us in the comments."
         }
       ],
       "elementos": [
@@ -1344,22 +1322,6 @@
               "hace": "aparece"
             }
           ]
-        },
-        {
-          "id": "sinuhe",
-          "como": "sinuhe_oficial",
-          "x": 1650,
-          "rotulo": "",
-          "pasos": [
-            {
-              "en": 5,
-              "hace": "aparece"
-            },
-            {
-              "en": 5.2,
-              "hace": "sale"
-            }
-          ]
         }
       ],
       "efectos": [
@@ -1403,5 +1365,6 @@
       "hasta": 5,
       "foco": 800
     }
-  ]
+  ],
+  "claridad": true
 }
