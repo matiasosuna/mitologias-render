@@ -29,23 +29,23 @@
       },
       "frases": [
         {
-          "es": "La última vez, Sinuhé huyó de Egipto y volvió a casa ya anciano.",
-          "en": "Last time, Sinuhe ran away from Egypt, and came home as an old man."
+          "es": "Esta es la historia de dos hermanos que vivían en el antiguo Egipto.",
+          "en": "This is a tale about two brothers who lived in ancient Egypt."
         },
         {
-          "es": "El cuento de hoy se escribió en un papiro hace más de tres mil años. Hoy está en Londres.",
-          "en": "Today's tale was written on a papyrus more than three thousand years ago. It is now in London."
+          "es": "Los egipcios la escribieron en papiro, una especie de papel, hace más de tres mil años.",
+          "en": "The Egyptians wrote it on papyrus, a kind of paper, more than three thousand years ago."
         },
         {
-          "es": "Trata de dos hermanos. El mayor, un granjero, se llamaba Anubis, como el dios.",
-          "en": "It is about two brothers. The older one, a farmer, was named Anubis, like the god."
+          "es": "El hermano mayor era un granjero llamado Anubis, como el dios.",
+          "en": "The older brother was a farmer named Anubis, like the god."
         },
         {
-          "es": "Pero era solo un hombre, con una casa y una esposa.",
+          "es": "Pero él era solo un hombre, con una casa y una esposa.",
           "en": "But he was only a man, with a house and a wife."
         },
         {
-          "es": "El hermano menor era Bata. Vivía con ellos, como un hijo. Nadie en el país era tan fuerte.",
+          "es": "El hermano menor era Bata. Vivía con ellos, como un hijo. Nadie en la tierra era tan fuerte.",
           "en": "The younger brother was Bata. He lived with them, like a son. No one in the land was as strong."
         }
       ],
@@ -66,28 +66,6 @@
       ],
       "actores": [
         {
-          "id": "sinuhe",
-          "como": "sinuhe_oficial",
-          "x": 700,
-          "y": 758,
-          "props": {
-            "canas": true,
-            "cuerpo": "viejo",
-            "ropa": "larga"
-          },
-          "rotulo": "",
-          "pasos": [
-            {
-              "en": 0,
-              "hace": "aparece"
-            },
-            {
-              "en": 0.9,
-              "hace": "desaparece"
-            }
-          ]
-        },
-        {
           "id": "anubis",
           "como": "anubis_hermano_oficial",
           "x": 1100,
@@ -99,7 +77,7 @@
           "rotulo": "ANUBIS",
           "pasos": [
             {
-              "en": 2,
+              "en": 0,
               "hace": "aparece"
             },
             {
@@ -149,7 +127,7 @@
           "rotulo": "BATA",
           "pasos": [
             {
-              "en": 4,
+              "en": 0.5,
               "hace": "aparece"
             },
             {
@@ -400,8 +378,8 @@
           "en": "Bata carried out a huge load of grain on his shoulder. Anubis's wife saw how strong he was."
         },
         {
-          "es": "Ella intentó que traicionara a su hermano.",
-          "en": "She tried to make him betray his brother."
+          "es": "Ella quiso que él traicionara a su hermano y se uniera a ella.",
+          "en": "She wanted him to betray his brother and join her."
         },
         {
           "es": "Bata se enojó como un leopardo. «¡No! Tú eres como una madre para mí, y mi hermano como un padre.»",
@@ -986,8 +964,8 @@
       },
       "frases": [
         {
-          "es": "Si tu hermano creyera una mentira sobre ti, ¿podrías perdonarlo? Cuéntanos en los comentarios.",
-          "en": "If your brother believed a lie about you, could you forgive him? Tell us in the comments."
+          "es": "Bata estaba débil y triste, pero hizo un plan y se lo contó a su hermano.",
+          "en": "Bata was weak and sad, but he made a plan and told it to his brother."
         },
         {
           "es": "Bata dijo: «Me voy lejos, al Valle del Pino. Pondré mi corazón en la flor del pino.»",
@@ -2053,11 +2031,11 @@
       },
       "frases": [
         {
-          "es": "El faraón amó al niño y lo hizo su heredero. Cuando el viejo rey murió, Bata se convirtió en rey.",
+          "es": "El faraón quiso al niño, y lo hizo su heredero. Cuando el viejo rey murió, Bata fue rey.",
           "en": "The pharaoh loved the boy, and made him his heir. When the old king died, Bata became king."
         },
         {
-          "es": "Llamó a su hermano Anubis y lo nombró príncipe heredero, el próximo rey después de él.",
+          "es": "Llamó a su hermano Anubis, y lo hizo príncipe heredero, el próximo rey después de él.",
           "en": "He called his brother Anubis, and made him crown prince, the next king after him."
         },
         {
@@ -2065,12 +2043,12 @@
           "en": "Bata ruled Egypt for thirty years. After him, Anubis became king."
         },
         {
-          "es": "Bata fue hombre, toro, dos árboles y rey. ¿Qué cambio te sorprendió más? Cuéntanos en los comentarios.",
-          "en": "Bata was a man, a bull, two trees, and a king. Which change surprised you most? Tell us in the comments."
+          "es": "Así, Bata fue un hombre, un toro, dos árboles y por fin un rey.",
+          "en": "So Bata was a man, a bull, two trees, and finally a king."
         },
         {
-          "es": "La próxima vez: Setne y el libro de Thoth. Un príncipe abre una tumba para llevarse un libro de magia.",
-          "en": "Next time: Setne and the Book of Thoth. A prince opens a tomb to take a book of magic."
+          "es": "Cuéntanos en los comentarios: ¿qué cambio te sorprendió más?",
+          "en": "Which change surprised you most? Tell us in the comments."
         }
       ],
       "elementos": [
@@ -2086,12 +2064,6 @@
           "capa": "medio",
           "en": 3,
           "hasta": 4
-        },
-        {
-          "tipo": "tumba",
-          "x": 350,
-          "s": 0.9,
-          "en": 4
         }
       ],
       "actores": [
@@ -2209,27 +2181,6 @@
               "hace": "desaparece"
             }
           ]
-        },
-        {
-          "id": "setne",
-          "como": "setne_oficial",
-          "x": 650,
-          "y": 758,
-          "props": {
-            "trenza": true
-          },
-          "rotulo": "SETNE",
-          "pasos": [
-            {
-              "en": 4,
-              "hace": "aparece",
-              "con": "luz"
-            },
-            {
-              "en": 4.4,
-              "hace": "senala"
-            }
-          ]
         }
       ],
       "efectos": [
@@ -2308,5 +2259,6 @@
       "hasta": 5,
       "foco": 950
     }
-  ]
+  ],
+  "claridad": true
 }

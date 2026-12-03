@@ -28,12 +28,12 @@
       },
       "frases": [
         {
-          "es": "La última vez, Māui empujó el cielo hacia lo alto, y la gente pudo caminar de pie.",
-          "en": "Last time, Māui pushed the sky up high, so people could stand tall."
+          "es": "Māui vivía en Hawaiʻi con su madre, Hina.",
+          "en": "Māui lived in Hawaiʻi with his mother, Hina."
         },
         {
-          "es": "Pero su madre, Hina, todavía tenía un problema.",
-          "en": "But his mother, Hina, still had a problem."
+          "es": "Pero Hina tenía un problema.",
+          "en": "But Hina had a problem."
         },
         {
           "es": "Hina hacía kapa, una tela que se golpea hasta aplanar la corteza de un árbol.",
@@ -353,8 +353,8 @@
           "en": "Then the sun rose. It was huge and bright, with long arms of light stretching in every direction."
         },
         {
-          "es": "En el relato antiguo, esos rayos son las piernas del sol. Con ellas zancadea por el cielo.",
-          "en": "In the old story, these rays are the sun's legs. It strides across the sky on them."
+          "es": "Esos rayos eran las piernas del sol, y con ellas caminaba por el cielo.",
+          "en": "These rays were the sun's legs, and it strode across the sky on them."
         },
         {
           "es": "Māui esperó hasta que la primera pierna larga asomó sobre el borde.",
@@ -482,8 +482,8 @@
           "en": "Māui had done it. He had caught the sun itself."
         },
         {
-          "es": "¿Te habrías atrevido a atrapar el sol?",
-          "en": "Would you have dared to catch the sun?"
+          "es": "Ahora el sol estaba atado a la montaña.",
+          "en": "Now the sun was tied to the mountain."
         }
       ],
       "elementos": [
@@ -897,7 +897,7 @@
     },
     {
       "id": "cierre",
-      "fondo": "noche",
+      "fondo": "aldea",
       "camara": {
         "de": 0,
         "a": 200,
@@ -908,42 +908,28 @@
       },
       "frases": [
         {
-          "es": "Ahora la kapa estaba seca y los días eran largos. Pero al llegar la noche, la familia se quedaba a oscuras.",
-          "en": "Now the kapa was dry and the days were long. But when night came, the family sat in the dark."
+          "es": "Así, Māui atrapó al sol y lo hizo caminar despacio por el cielo.",
+          "en": "So Māui caught the sun, and made it walk slowly across the sky."
         },
         {
-          "es": "No tenían fuego. Comían la comida fría y cruda, sin luz y sin calor.",
-          "en": "They had no fire. They ate their food cold and raw, with no light and no warmth."
+          "es": "Gracias a eso, el kapa de Hina pudo secarse, y los días de verano son largos.",
+          "en": "Because of that, Hina's kapa could dry, and summer days are long."
         },
         {
-          "es": "En algún lugar, alguien conocía el secreto del fuego. Y Māui iba a descubrir quién.",
-          "en": "Somewhere, someone knew the secret of fire. And Māui was going to find out who."
+          "es": "En los meses fríos, el sol vuelve a apurarse, y los días son cortos.",
+          "en": "In the cold months, the sun hurries again, and the days are short."
         },
         {
-          "es": "Si pudieras hacer que un día durara el doble, ¿qué harías con él?",
+          "es": "Cuéntame en los comentarios: si pudieras hacer que un día durara el doble, ¿qué harías con él?",
           "en": "If you could make one day last twice as long, what would you do with it?"
-        },
-        {
-          "es": "La próxima vez: Māui roba el fuego.",
-          "en": "Next time: Māui steals the fire."
         }
       ],
       "elementos": [
         {
-          "tipo": "petroglifo",
-          "x": 1400,
+          "tipo": "hale",
+          "x": 1550,
           "s": 0.8,
-          "props": {
-            "figura": "persona"
-          }
-        },
-        {
-          "tipo": "petroglifo",
-          "x": 1700,
-          "s": 0.7,
-          "props": {
-            "figura": "espiral"
-          }
+          "capa": "medio"
         }
       ],
       "actores": [
@@ -957,11 +943,11 @@
           "pasos": [
             {
               "en": 0,
-              "hace": "sienta"
+              "hace": "alegra"
             },
             {
-              "en": 2.5,
-              "hace": "levantarse"
+              "en": 1,
+              "hace": "levanta"
             }
           ]
         },
@@ -976,19 +962,11 @@
           "pasos": [
             {
               "en": 0,
-              "hace": "sienta"
-            },
-            {
-              "en": 1,
-              "hace": "lamenta"
+              "hace": "alegra"
             },
             {
               "en": 2,
-              "hace": "levantarse"
-            },
-            {
-              "en": 2.2,
-              "hace": "senala"
+              "hace": "mira"
             }
           ]
         }
@@ -996,26 +974,10 @@
       "efectos": [
         {
           "en": 0,
-          "tipo": "estrellas"
-        },
-        {
-          "en": 0,
-          "tipo": "oscurecer",
-          "dur": 2.8,
-          "intensidad": 0.8
+          "tipo": "aclarar"
         }
       ],
-      "rotulos": [
-        {
-          "en": 4,
-          "texto": {
-            "es": "PRÓXIMO: MĀUI ROBA EL FUEGO",
-            "en": "NEXT: MĀUI STEALS THE FIRE"
-          },
-          "x": 1060,
-          "y": 230
-        }
-      ]
+      "rotulos": []
     }
   ],
   "shorts": [
@@ -1051,5 +1013,6 @@
     }
   ],
   "reels": {},
-  "youtube": {}
+  "youtube": {},
+  "claridad": true
 }
