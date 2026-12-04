@@ -11,7 +11,7 @@ on:
         type: boolean
         default: false
       ordenar:
-        description: 'ordenar todas las listas de temporada por episodio (al final)'
+        description: 'arreglar todas las listas al final: públicas, sin archivados ni otra temporada, en orden de episodio'
         type: boolean
         default: false
       limpiar:
@@ -68,10 +68,10 @@ jobs:
         id: li
         continue-on-error: true
         run: node scripts/nube.mjs completar lista ${{ inputs.sembrar && '--sembrar' || '' }}
-      - name: ordenar listas de temporada
+      - name: arreglar listas
         if: inputs.ordenar
         continue-on-error: true
-        run: node scripts/nube.mjs ordenar-listas
+        run: node scripts/nube.mjs arreglar-listas
       - name: guardar estado
         run: scripts/estado-subir.sh
       - name: resultado

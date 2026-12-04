@@ -484,6 +484,13 @@ export function sembrarListas() {
   writeFileSync(MINIS, JSON.stringify(m, null, 1));
   console.log(`listas en cola: ${eps.length} episodios`);
 }
+/** Todas las listas del canal (listas.json): públicas, sin archivados/borrados/repetidos/otra temporada, en orden de
+ *  episodio (youtube-api.mjs arreglar). Si YouTube corta por cuota, sigue la próxima vez. */
+function arreglarListas() {
+  const ids = [...new Set(Object.values(leerJSON('src/videos/listas.json', {})))];
+  try { console.log(execFileSync('node', ['scripts/youtube-api.mjs', 'arreglar', ...ids, '--', ...archivadosYT()], { encoding: 'utf8', maxBuffer: 1 << 24 }).trim()); }
+  catch (e) { const t = `${e.stdout ?? ''}${e.stderr ?? ''}${e.message}`; console.log(`${String(e.stdout ?? '').trim()}\nlistas: ${/quotaExceeded|exceeded your/.test(t) ? 'cortó la cuota de YouTube' : t.split('\n').find((l) => / → \d{3} /.test(l))?.slice(0, 300) ?? t.slice(0, 200)}; sigue la próxima vez`); }
+}
 /** Id de la lista de YouTube de un episodio (la de su temporada, o la de su especial): youtube-meta da el nombre y, si no
  *  está en listas.json, se crea en YouTube (youtube-api.mjs lista crea o encuentra por título) y se guarda (rama estado).
  *  null = el episodio no tiene lista (temporada sin nombre en src/videos/temporadas.json). */
@@ -587,6 +594,7 @@ async function turno(p, probar = false) {
     reintentarMiniaturas();
     publicarPrivados();
     completarYT('lista');
+    if ([8, 9].includes(new Date().getUTCHours())) arreglarListas(); // recién renovada la cuota (~08 UTC), dos veces por día
   }
   await unaVez(`cola-${p}`, async () => { // clave propia: no choca con los pasos del calendario viejo
     const d = datos(), plan = planDe(p, d);
@@ -702,7 +710,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     else if (cmd === 'turno') await turno(pos[0], a.includes('--probar'));
     else if (cmd === 'recuperar') recuperarIG(pos[0], a.includes('--probar'));
     else if (cmd === 'limpiar-listas') { const viejos = [...archivadosYT()]; for (const l of pos) console.log(execFileSync('node', ['scripts/youtube-api.mjs', 'quitar', l, ...viejos], { encoding: 'utf8' }).trim()); }
-    else if (cmd === 'ordenar-listas') { const listas = leerJSON('src/videos/listas.json', {}), t = leerJSON('src/videos/temporadas.json', {}); const ids = Object.entries(t).filter(([k]) => k !== '_').flatMap(([, v]) => Object.values(v)).map((n) => listas[n]).filter(Boolean); console.log(execFileSync('node', ['scripts/youtube-api.mjs', 'ordenar', ...ids], { encoding: 'utf8' }).trim()); }
+    else if (cmd === 'arreglar-listas') arreglarListas();
     else if (cmd === 'completar') { if (a.includes('--sembrar') && pos[0] === 'lista') sembrarListas(); completarYT(pos[0] === 'subtitulos' ? 'subtitulos' : 'lista'); }
     else if (cmd === 'adelantar') await adelantar();
     else if (cmd === 'sembrar') sembrar(max);
