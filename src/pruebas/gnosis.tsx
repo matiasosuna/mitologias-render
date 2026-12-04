@@ -3,7 +3,7 @@
 //   gn-fondos  = los 12 fondos · gn-pleroma = los seres de luz · gn-gobernantes = Yaldabaoth y los siete reyes
 //   gn-humanos = Adán, Eva, Juan… · gn-caras = las caras de los gobernantes · gn-escena = toma de ejemplo · gn-piezas = miniatura y portada IG
 import React from 'react';
-import { Composition, registerRoot, useCurrentFrame, AbsoluteFill, Freeze } from 'remotion';
+import { Composition, registerRoot, useCurrentFrame, AbsoluteFill } from 'remotion';
 import { aplicarTema, CalidadHD, C, Guardas, Personaje } from '../comun/vasija';
 import { Fondo, ElementoSVG } from '../motor/fondos';
 import { EscenaMotor } from '../motor/Escena';
@@ -141,14 +141,13 @@ const Piezas: React.FC = () => {
   );
 };
 
-// los siete cielos detrás de los actores: escena «celos» de Gnosis E8, horizontal y vertical
+// los siete cielos detrás de los actores: escena «celos» de Gnosis E8, horizontal y vertical (lámina: frame=4124, escena celos + 300)
 const G8 = g8 as unknown as GuionVisual, TL8 = tl8 as unknown as Timeline;
-const CELOS8 = (TL8.escenas.find((e) => e.id === 'celos')?.from ?? 0) + 300;
 
 registerRoot(() => (
   <>
-    <Composition id="gn-celos-h" component={() => <Freeze frame={CELOS8}><VideoMotor guion={G8} timeline={TL8} idioma="en" /></Freeze>} durationInFrames={2} fps={TL8.fps} width={1920} height={1080} />
-    <Composition id="gn-celos-v" component={() => <Freeze frame={CELOS8}><VideoVertical guion={G8} timeline={TL8} /></Freeze>} durationInFrames={2} fps={TL8.fps} width={1080} height={1920} />
+    <Composition id="gn-celos-h" component={() => <VideoMotor guion={G8} timeline={TL8} idioma="en" />} durationInFrames={TL8.total} fps={TL8.fps} width={1920} height={1080} />
+    <Composition id="gn-celos-v" component={() => <VideoVertical guion={G8} timeline={TL8} />} durationInFrames={TL8.total} fps={TL8.fps} width={1080} height={1920} />
     <Composition id="gn-fondos" component={Fondos} durationInFrames={120} fps={24} width={1920} height={1080} />
     <Composition id="gn-elementos" component={Elementos} durationInFrames={120} fps={24} width={1920} height={1080} />
     <Composition id="gn-pleroma" component={() => <Prueba esc={escPleroma} />} durationInFrames={200} fps={24} width={1920} height={1080} />
