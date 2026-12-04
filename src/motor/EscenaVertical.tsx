@@ -5,7 +5,7 @@ import React from 'react';
 import { AbsoluteFill, useCurrentFrame, interpolate } from 'remotion';
 import { rangoFundido } from '../../lib/fundido.mjs';
 import { C, SUELO, TITULO, Escenario, Sol, Luna, Nube, Estrellas, TEMA, azar } from '../comun/vasija';
-import { ContenidoEscena, Efectos, momento, pistasDeEscena, pistasAjustadas, type PuestaVertical } from './Escena';
+import { ContenidoEscena, capaElemento, Efectos, momento, pistasDeEscena, pistasAjustadas, type PuestaVertical } from './Escena';
 export { pistasDeEscena } from './Escena';
 import { ELENCO } from './elenco';
 import { Fondo, CIELO } from './fondos';
@@ -123,7 +123,8 @@ export const EscenaVerticalNativa: React.FC<{ esc: EscenaT; tl: EscenaTL }> = ({
     // elementos con la misma compresión; los que quedarían afuera entran por el costado sin tapar a nadie
     elementoX: (i, x) => {
       const el = (esc.elementos ?? [])[i];
-      return ubicarElemento(mapear(enc, x), medioElemento(el?.tipo ?? '', (el?.s ?? 1) * capaEsc[el?.capa ?? 'frente']), K, cajas);
+      const ce = el ? capaElemento(el) : 'frente';
+      return ubicarElemento(mapear(enc, x), medioElemento(el?.tipo ?? '', (el?.s ?? 1) * capaEsc[ce === 'telon' ? 'frente' : ce]), K, cajas);
     },
     rotuloX: (vx, ancho) => limitarRotulo(vx, ancho, K),
   };

@@ -24,6 +24,11 @@ export const momento = (tl: EscenaTL, n: number): number => {
 
 const ESCALA_CAPA = { fondo: 0.7, medio: 0.92, frente: 1.12 } as const;
 const P_CAPA = { fondo: 0.45, medio: 0.75, frente: 1 } as const;
+/** Elementos que son un telón entero (los siete cielos de los arcontes): sin capa propia van detrás de todos los
+ *  actores, con el tamaño de adelante. Antes caían en 'frente' y tapaban a los personajes. */
+const TELON = new Set(['anillo_cielo']);
+export const capaElemento = (el: { tipo: string; capa?: 'fondo' | 'medio' | 'frente' }): 'telon' | 'fondo' | 'medio' | 'frente' =>
+  el.capa ?? (TELON.has(el.tipo) ? 'telon' : 'frente');
 
 /** Personajes v5: lo andado en este tramo (para que el pie de apoyo no patine) y la marcha (arranca y frena suave). */
 const pasoV5 = (f: number, t0: number, t1: number, andado: number) => {
@@ -337,20 +342,23 @@ export const ContenidoEscena: React.FC<{ esc: EscenaT; tl: EscenaTL; idioma?: Id
   const ajustes = ajustesEscena(esc, tl);
   for (const [id, st] of Object.entries(estados)) { const aj = ajustes[id]; if (aj && (aj.k !== 1 || aj.dy || aj.dx)) { st.e.s *= aj.k; st.e.y += aj.dy; st.e.x += aj.dx ?? 0; } }
   const efectos = puesta ? (esc.efectos ?? []).map((x) => (x.x !== undefined ? { ...x, x: puesta.x(x.x) } : x)) : esc.efectos ?? [];
+  const elementosDe = (capa: 'telon' | 'fondo' | 'medio' | 'frente') => (esc.elementos ?? []).filter((el) => capaElemento(el) === capa).map((el, i) => {
+    const t0 = el.en !== undefined ? momento(tl, el.en) : 0;
+    const o = (el.en !== undefined ? interpolate(f, [t0, t0 + 15], [0, 1], cl) : 1) * (el.hasta !== undefined ? 1 - interpolate(f, [momento(tl, el.hasta), momento(tl, el.hasta) + 15], [0, 1], cl) : 1);
+    const dy = el.sube ? el.sube * (1 - interpolate(f, [t0, Math.max(t0 + 1, momento(tl, (el.en ?? 0) + (el.durSube ?? 1)))], [0, 1], { ...cl, easing: Easing.out(Easing.cubic) })) : 0;
+    const yOff = capa === 'fondo' ? -50 : capa === 'medio' ? -20 : 0;
+    const k = ESCALA_CAPA[capa === 'telon' ? 'frente' : capa];
+    return <g key={i} opacity={o}><ElementoSVG tipo={el.tipo} x={puesta ? puesta.elementoX((esc.elementos ?? []).indexOf(el), el.x) : el.x} y={(el.y !== undefined ? el.y : SUELO + yOff) + dy} s={(el.s ?? 1) * k} f={f} props={el.props} /></g>;
+  });
   return (
       <g transform={shake ? `translate(${Math.sin(f * 2.1) * shake} ${Math.cos(f * 1.7) * shake * 0.6})` : undefined}>
         {!puesta && <Efectos ef={esc.efectos ?? []} tl={tl} f={f} fase="fondo" />}
         {!puesta && <Fondo tipo={esc.fondo} f={f} astros={!esc.sinAstros} />}
+        <Capa p={P_CAPA.frente}>{elementosDe('telon')}</Capa>
         {capas.map((capa) => (
           <Capa key={capa} p={P_CAPA[capa]}>
             <g opacity={capa === 'fondo' ? 0.75 : 1}>
-              {(esc.elementos ?? []).filter((el) => (el.capa ?? 'frente') === capa).map((el, i) => {
-                const t0 = el.en !== undefined ? momento(tl, el.en) : 0;
-                const o = (el.en !== undefined ? interpolate(f, [t0, t0 + 15], [0, 1], cl) : 1) * (el.hasta !== undefined ? 1 - interpolate(f, [momento(tl, el.hasta), momento(tl, el.hasta) + 15], [0, 1], cl) : 1);
-                const dy = el.sube ? el.sube * (1 - interpolate(f, [t0, Math.max(t0 + 1, momento(tl, (el.en ?? 0) + (el.durSube ?? 1)))], [0, 1], { ...cl, easing: Easing.out(Easing.cubic) })) : 0;
-                const yOff = capa === 'fondo' ? -50 : capa === 'medio' ? -20 : 0;
-                return <g key={i} opacity={o}><ElementoSVG tipo={el.tipo} x={puesta ? puesta.elementoX((esc.elementos ?? []).indexOf(el), el.x) : el.x} y={(el.y !== undefined ? el.y : SUELO + yOff) + dy} s={(el.s ?? 1) * ESCALA_CAPA[capa]} f={f} props={el.props} /></g>;
-              })}
+              {elementosDe(capa)}
               {(esc.actores ?? []).filter((a) => (a.capa ?? 'frente') === capa && (!puesta || puesta.ver(a.id)))
                 // animales grandes (alto propio) detrás de los personajes de su capa: el águila de Zeus o el pavo de Hera
                 // quedan como atributo detrás del dios, no tapándolo
