@@ -10,6 +10,9 @@ on:
         description: 'volver a poner en cola la lista de todos los episodios subidos'
         type: boolean
         default: false
+      limpiar:
+        description: 'ids de listas (separados por espacio) de las que sacar los videos archivados (privados de antes de YT_DESDE)'
+        required: false
 concurrency:
   group: publicar # el mismo registro de estado que publicar: nunca las dos a la vez
   cancel-in-progress: false
@@ -52,6 +55,11 @@ jobs:
           git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "https://github.com/"
       - name: traer estado
         run: scripts/estado-traer.sh
+      - name: sacar archivados de listas
+        if: inputs.limpiar != ''
+        env:
+          LISTAS: ${{ inputs.limpiar }}
+        run: node scripts/nube.mjs limpiar-listas $LISTAS
       - name: listas
         id: li
         continue-on-error: true

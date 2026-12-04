@@ -174,6 +174,16 @@ else if (cmd === 'videos') {
       console.log(`subtítulos ok: ${video} ${idioma}${previos.includes(idioma) ? ' (ya estaban)' : ''}`);
     }
   }
+} else if (cmd === 'quitar') {
+  // Saca de una lista los ítems de esos videos (el video no se toca). 1 unidad por página + 50 por ítem.
+  const [lista, ...videos] = a, fuera = new Set(videos);
+  let page, n = 0;
+  do {
+    const r = await api('GET', '/playlistItems', { query: { part: 'snippet', playlistId: lista, maxResults: '50', ...(page ? { pageToken: page } : {}) } });
+    for (const it of r.items) if (fuera.has(it.snippet.resourceId.videoId)) { await api('DELETE', '/playlistItems', { query: { id: it.id } }); n++; }
+    page = r.nextPageToken;
+  } while (page);
+  console.log(`quitados de ${lista}: ${n}`);
 } else if (cmd === 'listas') {
   const mias = await api('GET', '/playlists', { query: { part: 'snippet', mine: 'true', maxResults: '50' } });
   const mapa = Object.fromEntries(mias.items.map((p) => [p.snippet.title, p.id]));

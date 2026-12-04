@@ -443,7 +443,9 @@ const segCartel = (id) => (tieneGancho(guion(id)) ? 0 : SEG_GANCHO);
 /** Pone lo que les falte a los videos ya subidos. 'lista' (51 unidades) antes de subir; 'subtitulos' (~900) al final del turno,
  *  solo si no queda nada listo por subir y con cupo (cupoCC). Si YouTube frena o algo falla, sigue en la próxima corrida. */
 function completarYT(tipo, cuantos = Infinity) {
+  const viejos = archivadosYT();
   for (const p of completarPendientes(leerJSON(MINIS, []), tipo).slice(0, cuantos)) {
+    if (viejos.has(p.video)) { console.log(`YouTube completar (${tipo}) ${p.id}: ${p.video} es un video archivado, no se completa`); continue; }
     try {
       let args;
       if (tipo === 'lista') {
@@ -476,7 +478,8 @@ function completarYT(tipo, cuantos = Infinity) {
  *  ya está en su lista cuesta 1 unidad). Para cuando faltaban listas de temporada. */
 export function sembrarListas() {
   const ids = leerJSON(IDS, {}), titulos = leerJSON('src/videos/titulos.json', {}), m = leerJSON(MINIS, []), fecha = new Date().toISOString();
-  const eps = Object.keys(ids).filter((id) => titulos[id]?.temporada && !esShort(id)).sort();
+  const viejos = archivadosYT(); // los privados de antes de YT_DESDE no van a ninguna lista (se ven como "no disponible")
+  const eps = Object.keys(ids).filter((id) => titulos[id]?.temporada && !esShort(id) && !viejos.has(ids[id])).sort();
   for (const id of eps) m.push({ id, video: ids[id], tipo: 'lista', estado: 'pendiente', fecha });
   writeFileSync(MINIS, JSON.stringify(m, null, 1));
   console.log(`listas en cola: ${eps.length} episodios`);
@@ -698,6 +701,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       console.log([...new Set(ids)].filter((id) => !claro(id)).join('\n')); }
     else if (cmd === 'turno') await turno(pos[0], a.includes('--probar'));
     else if (cmd === 'recuperar') recuperarIG(pos[0], a.includes('--probar'));
+    else if (cmd === 'limpiar-listas') { const viejos = [...archivadosYT()]; for (const l of pos) console.log(execFileSync('node', ['scripts/youtube-api.mjs', 'quitar', l, ...viejos], { encoding: 'utf8' }).trim()); }
     else if (cmd === 'completar') { if (a.includes('--sembrar') && pos[0] === 'lista') sembrarListas(); completarYT(pos[0] === 'subtitulos' ? 'subtitulos' : 'lista'); }
     else if (cmd === 'adelantar') await adelantar();
     else if (cmd === 'sembrar') sembrar(max);
