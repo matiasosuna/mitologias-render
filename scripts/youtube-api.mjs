@@ -158,7 +158,7 @@ else if (cmd === 'videos') {
     const ya = await conEspera(() => api('GET', '/playlistItems', { query: { part: 'id', playlistId: lista, videoId: video } }));
     if (!ya.items.length) {
       let position;
-      if (pos !== undefined) { const n = (await api('GET', '/playlists', { query: { part: 'contentDetails', id: lista } })).items?.[0]?.contentDetails?.itemCount ?? 0; position = Math.min(Number(pos), n); }
+      if (pos !== undefined) { const n = (await api('GET', '/playlistItems', { query: { part: 'id', playlistId: lista, maxResults: '1' } })).pageInfo?.totalResults ?? 0; position = Math.min(Number(pos), n); }
       await conEspera(() => api('POST', '/playlistItems', { query: { part: 'snippet' }, json: { snippet: { playlistId: lista, ...(position !== undefined ? { position } : {}), resourceId: { kind: 'youtube#video', videoId: video } } } }));
     }
     console.log(`lista ok: ${video}${ya.items.length ? ' (ya estaba)' : ''}`);
@@ -173,6 +173,27 @@ else if (cmd === 'videos') {
       }
       console.log(`subtítulos ok: ${video} ${idioma}${previos.includes(idioma) ? ' (ya estaban)' : ''}`);
     }
+  }
+} else if (cmd === 'ordenar') {
+  // Ordena listas por temporada y episodio (SxEy del título); los no disponibles quedan al final. Solo mueve lo que está
+  // fuera de lugar: 1 unidad por página + 50 por movida.
+  for (const lista of a) {
+    let page, items = [];
+    do {
+      const r = await api('GET', '/playlistItems', { query: { part: 'snippet', playlistId: lista, maxResults: '50', ...(page ? { pageToken: page } : {}) } });
+      items.push(...r.items); page = r.nextPageToken;
+    } while (page);
+    const clave = (it) => { const m = it.snippet.title.match(/S(\d+)E(\d+)\b/); return m ? Number(m[1]) * 1000 + Number(m[2]) : Infinity; };
+    const meta = items.map((it, i) => ({ it, i, k: clave(it) })).sort((x, y) => x.k - y.k || x.i - y.i).map((x) => x.it);
+    let n = 0;
+    for (let i = 0; i < meta.length; i++) {
+      if (clave(meta[i]) === Infinity) break;
+      if (items[i].id === meta[i].id) continue;
+      const it = meta[i];
+      await api('PUT', '/playlistItems', { query: { part: 'snippet' }, json: { id: it.id, snippet: { playlistId: lista, resourceId: it.snippet.resourceId, position: i } } });
+      items.splice(items.indexOf(it), 1); items.splice(i, 0, it); n++;
+    }
+    console.log(`ordenada ${lista}: ${n} movidas`);
   }
 } else if (cmd === 'quitar') {
   // Saca de una lista los ítems de esos videos (el video no se toca). 1 unidad por página + 50 por ítem.

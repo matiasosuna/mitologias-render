@@ -702,6 +702,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     else if (cmd === 'turno') await turno(pos[0], a.includes('--probar'));
     else if (cmd === 'recuperar') recuperarIG(pos[0], a.includes('--probar'));
     else if (cmd === 'limpiar-listas') { const viejos = [...archivadosYT()]; for (const l of pos) console.log(execFileSync('node', ['scripts/youtube-api.mjs', 'quitar', l, ...viejos], { encoding: 'utf8' }).trim()); }
+    else if (cmd === 'ordenar-listas') { const listas = leerJSON('src/videos/listas.json', {}), t = leerJSON('src/videos/temporadas.json', {}); const ids = Object.entries(t).filter(([k]) => k !== '_').flatMap(([, v]) => Object.values(v)).map((n) => listas[n]).filter(Boolean); console.log(execFileSync('node', ['scripts/youtube-api.mjs', 'ordenar', ...ids], { encoding: 'utf8' }).trim()); }
     else if (cmd === 'completar') { if (a.includes('--sembrar') && pos[0] === 'lista') sembrarListas(); completarYT(pos[0] === 'subtitulos' ? 'subtitulos' : 'lista'); }
     else if (cmd === 'adelantar') await adelantar();
     else if (cmd === 'sembrar') sembrar(max);

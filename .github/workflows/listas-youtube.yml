@@ -10,6 +10,10 @@ on:
         description: 'volver a poner en cola la lista de todos los episodios subidos'
         type: boolean
         default: false
+      ordenar:
+        description: 'ordenar todas las listas de temporada por episodio (al final)'
+        type: boolean
+        default: false
       limpiar:
         description: 'ids de listas (separados por espacio) de las que sacar los videos archivados (privados de antes de YT_DESDE)'
         required: false
@@ -64,6 +68,10 @@ jobs:
         id: li
         continue-on-error: true
         run: node scripts/nube.mjs completar lista ${{ inputs.sembrar && '--sembrar' || '' }}
+      - name: ordenar listas de temporada
+        if: inputs.ordenar
+        continue-on-error: true
+        run: node scripts/nube.mjs ordenar-listas
       - name: guardar estado
         run: scripts/estado-subir.sh
       - name: resultado
