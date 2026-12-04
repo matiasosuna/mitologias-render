@@ -2,7 +2,7 @@
 // Uso: node scripts/youtube-meta.mjs griegas-01-origen  → out/<id>/youtube.json
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { leerTitulos, lineaTemporada, nombreSerie } from './titulos.mjs';
+import { leerTitulos, lineaTemporada } from './titulos.mjs';
 import { horizontalConMarco } from '../lib/marco.mjs';
 
 const id = process.argv[2], idioma = 'en';
@@ -23,11 +23,13 @@ const titulo = nuevo?.titulo ?? viejo;
 const linea = lineaTemporada(nuevo, g.serie);
 const gancho = [].concat(extra.gancho ?? '').join(' ');
 const descripcion = [...(linea && !gancho.includes(linea) ? [linea, ''] : []), gancho, '', '📜 Chapters', ...capitulos, '', extra.siguiente ? `▶ Next episode: ${extra.siguiente}` : '', '', meta.pie, '', meta.hashtags].join('\n').replace(/\n{3,}/g, '\n\n');
-// lista de la temporada ("Norse Mythology · Season 2: …") si ya existe en listas.json
+// lista de la temporada ("Norse Mythology · Season 2: …"): el nombre sale de src/videos/temporadas.json (nube.mjs la crea
+// si todavía no existe). Con temporada y sin nombre → sin lista (null): nunca cae en la lista de otra temporada.
 function listaDeTemporada() {
-  if (!nuevo?.temporada || !existsSync('src/videos/listas.json')) return null;
-  return Object.keys(JSON.parse(readFileSync('src/videos/listas.json', 'utf8'))).find((n) => n.startsWith(`${nombreSerie(g.serie)} · Season ${nuevo.temporada}:`)) ?? null;
+  if (!nuevo?.temporada) return meta.listaPorDefecto ?? null;
+  const nombres = existsSync('src/videos/temporadas.json') ? JSON.parse(readFileSync('src/videos/temporadas.json', 'utf8')) : {};
+  return nombres[g.serie]?.[String(nuevo.temporada)] ?? null;
 }
-const salida = { titulo, descripcion, etiquetas: [...meta.etiquetas, ...(extra.etiquetas ?? [])], lista: extra.lista ?? (g.especial ? g.especial.nombre[idioma] : listaDeTemporada() ?? meta.listaPorDefecto), miniatura: `out/${id}/miniatura.jpg`, video: `out/${id}/${id}.en.mp4` };
+const salida = { titulo, descripcion, etiquetas: [...meta.etiquetas, ...(extra.etiquetas ?? [])], lista: extra.lista ?? (g.especial ? g.especial.nombre[idioma] : listaDeTemporada()), miniatura: `out/${id}/miniatura.jpg`, video: `out/${id}/${id}.en.mp4` };
 writeFileSync(join('out', id, 'youtube.json'), JSON.stringify(salida, null, 2));
 console.log(`${titulo} (${titulo.length} car.)\n\n${descripcion}`);

@@ -119,10 +119,12 @@ export function miniaturasPendientes(reg) {
   return [...new Map(reg.filter((r) => r.estado === 'pendiente' && !ok.has(r.video)).map((r) => [r.video, r])).values()];
 }
 /** Lo que falta completar en YouTube ('lista' | 'subtitulos'), por video, en el orden en que quedó pendiente. Mismo registro
- *  solo-agregar que las miniaturas. */
+ *  solo-agregar que las miniaturas: manda la última anotación de cada video, así un 'pendiente' nuevo después de un 'ok'
+ *  lo vuelve a poner en cola (p. ej. los que quedaron "ok" sin lista porque su temporada no tenía nombre). */
 export function completarPendientes(reg, tipo) {
-  const mias = reg.filter((r) => r.tipo === tipo), ok = new Set(mias.filter((r) => r.estado === 'ok').map((r) => r.video));
-  return [...new Map(mias.filter((r) => r.estado === 'pendiente' && !ok.has(r.video)).map((r) => [r.video, r])).values()];
+  const ultimo = new Map();
+  for (const r of reg) if (r.tipo === tipo) { ultimo.delete(r.video); ultimo.set(r.video, r); }
+  return [...ultimo.values()].filter((r) => r.estado === 'pendiente');
 }
 /** Subtítulos (CC) por 24 h y por corrida: ~900 unidades cada video; lo demás de la cuota queda para subir episodios. */
 export const TOPE_CC = { dia: 7, corrida: 3 };
@@ -418,6 +420,9 @@ function episodioYT(id, titulo, extra = []) {
     return console.log(`YouTube: ${id} ya estaba: https://youtu.be/${previo}`);
   }
   if (!asegurarEpisodio(id)) throw new Error(`no hay video de ${id}`);
+  if (!extra.some((x) => x.startsWith('--lista='))) {
+    try { const l = listaEpisodioId(id); if (l) extra = [...extra, `--lista=${l}`]; } catch (e) { console.log(`lista de ${id}: ${e.message.slice(0, 200)} (queda pendiente)`); }
+  }
   const r = spawnSync('node', ['scripts/subir.mjs', id, '--api', '--sin-subtitulos', ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });
   const salida = `${r.stdout}\n${r.stderr}`;
   const video = salida.match(/subido: https:\/\/youtu\.be\/(\S+)/)?.[1];
@@ -442,10 +447,9 @@ function completarYT(tipo, cuantos = Infinity) {
     try {
       let args;
       if (tipo === 'lista') {
-        mkdirSync(join('out', p.id), { recursive: true }); // youtube-meta escribe out/<id>/youtube.json
-        execFileSync('node', ['scripts/youtube-meta.mjs', p.id], { stdio: 'ignore' });
-        const lista = leerJSON('src/videos/listas.json', {})[leerJSON(join('out', p.id, 'youtube.json'), {}).lista];
-        args = [lista ?? '-'];
+        const lista = listaEpisodioId(p.id);
+        if (!lista) throw new Error(`sin lista: falta el nombre de su temporada en src/videos/temporadas.json`);
+        args = [lista];
       } else {
         asegurarEpisodio(p.id);
         const srts = ['en', 'es'].map((l) => {
@@ -465,6 +469,32 @@ function completarYT(tipo, cuantos = Infinity) {
       if (/quotaExceeded|exceeded your/.test(t)) return;
     }
   }
+}
+/** Vuelve a poner en cola la lista de todos los episodios ya subidos, en orden de episodio (completar mira antes: el que
+ *  ya está en su lista cuesta 1 unidad). Para cuando faltaban listas de temporada. */
+export function sembrarListas() {
+  const ids = leerJSON(IDS, {}), titulos = leerJSON('src/videos/titulos.json', {}), m = leerJSON(MINIS, []), fecha = new Date().toISOString();
+  const eps = Object.keys(ids).filter((id) => titulos[id]?.temporada && !esShort(id)).sort();
+  for (const id of eps) m.push({ id, video: ids[id], tipo: 'lista', estado: 'pendiente', fecha });
+  writeFileSync(MINIS, JSON.stringify(m, null, 1));
+  console.log(`listas en cola: ${eps.length} episodios`);
+}
+/** Id de la lista de YouTube de un episodio (la de su temporada, o la de su especial): youtube-meta da el nombre y, si no
+ *  está en listas.json, se crea en YouTube (youtube-api.mjs lista crea o encuentra por título) y se guarda (rama estado).
+ *  null = el episodio no tiene lista (temporada sin nombre en src/videos/temporadas.json). */
+export function listaEpisodioId(id) {
+  mkdirSync(join('out', id), { recursive: true }); // youtube-meta escribe out/<id>/youtube.json
+  execFileSync('node', ['scripts/youtube-meta.mjs', id], { stdio: 'ignore' });
+  const nombre = leerJSON(join('out', id, 'youtube.json'), {}).lista;
+  if (!nombre) return null;
+  const f = 'src/videos/listas.json', listas = leerJSON(f, {});
+  if (listas[nombre]) return listas[nombre];
+  const desc = `Every episode of ${nombre}, in order, told simply. By Myths on Clay.`;
+  const lid = execFileSync('node', ['scripts/youtube-api.mjs', 'lista', nombre, desc], { encoding: 'utf8' }).trim().split('\n').pop().trim();
+  if (!/^PL[\w-]+$/.test(lid)) throw new Error(`no se pudo crear la lista "${nombre}": ${lid.slice(0, 200)}`);
+  writeFileSync(f, JSON.stringify({ ...leerJSON(f, {}), [nombre]: lid }, null, 1));
+  console.log(`lista nueva: ${nombre} → ${lid}`);
+  return lid;
 }
 /** Id de la lista "<Mitología>: Who's Who": la de listas.json o, la primera vez (justo antes de subir el primer video),
  *  la crea en YouTube (youtube-api.mjs lista crea o encuentra por título) y la guarda en listas.json (rama estado). */
@@ -666,9 +696,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       console.log([...new Set(ids)].filter((id) => !claro(id)).join('\n')); }
     else if (cmd === 'turno') await turno(pos[0], a.includes('--probar'));
     else if (cmd === 'recuperar') recuperarIG(pos[0], a.includes('--probar'));
+    else if (cmd === 'completar') { if (a.includes('--sembrar') && pos[0] === 'lista') sembrarListas(); completarYT(pos[0] === 'subtitulos' ? 'subtitulos' : 'lista'); }
     else if (cmd === 'adelantar') await adelantar();
     else if (cmd === 'sembrar') sembrar(max);
-    else throw new Error('uso: node scripts/nube.mjs cola|plan|turno <youtube|instagram|tiktok>|recuperar <serie>|adelantar|sembrar');
+    else throw new Error('uso: node scripts/nube.mjs cola|plan|turno <youtube|instagram|tiktok>|recuperar <serie>|completar <lista|subtitulos> [--sembrar]|adelantar|sembrar');
   } catch (e) {
     const m = String(e.message ?? e);
     // sin cuota diaria de la API de YouTube (se renueva a medianoche del Pacífico ≈ 21:00 HST): no es una falla,

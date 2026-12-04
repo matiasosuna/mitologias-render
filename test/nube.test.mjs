@@ -65,6 +65,9 @@ test('YouTube a completar: aparte de las miniaturas, y subtítulos con cupo', as
   assert.deepEqual(completarPendientes(reg, 'lista'), []);
   assert.deepEqual(completarPendientes(reg, 'subtitulos').map((r) => [r.video, r.seg]), [['A', 2]]);
   assert.deepEqual(miniaturasPendientes(reg).map((r) => r.video), ['A']); // la lista 'ok' no cuenta como miniatura puesta
+  // un 'pendiente' nuevo después del 'ok' lo vuelve a poner en cola, en el orden del último pendiente
+  const otra = [...reg, { video: 'B', tipo: 'lista', estado: 'pendiente' }, { video: 'A', tipo: 'lista', estado: 'pendiente' }];
+  assert.deepEqual(completarPendientes(otra, 'lista').map((r) => r.video), ['B', 'A']);
   const ahora = Date.now(), hechos = (n) => Array.from({ length: n }, (_, i) => ({ video: `v${i}`, tipo: 'subtitulos', estado: 'ok', fecha: new Date(ahora - 36e5).toISOString() }));
   assert.equal(cupoCC([], ahora), TOPE_CC.corrida);
   assert.equal(cupoCC(hechos(TOPE_CC.dia), ahora), 0);
@@ -144,4 +147,16 @@ test('release lleno (GitHub: 1000 assets): se sigue en media-2, media-3…', () 
   assert.deepEqual(releaseConLugar([{ tag: 'media', n: 1000 }]), { tag: 'media-2', crear: true });
   assert.deepEqual(releaseConLugar([{ tag: 'media', n: 1000 }, { tag: 'media-2', n: 990 }]), { tag: 'media-3', crear: true });
   assert.deepEqual(releaseConLugar([{ tag: 'media', n: 5 }]), { tag: 'media', crear: false });
+});
+
+test('toda temporada publicada tiene nombre de lista en temporadas.json', async () => {
+  const { readFileSync } = await import('node:fs');
+  const titulos = JSON.parse(readFileSync('src/videos/titulos.json', 'utf8')), nombres = JSON.parse(readFileSync('src/videos/temporadas.json', 'utf8'));
+  const faltan = new Set();
+  for (const [id, t] of Object.entries(titulos)) {
+    if (!t.temporada || t.especial || id.startsWith('short-')) continue;
+    const serie = JSON.parse(readFileSync(`src/videos/${id}/guion.json`, 'utf8')).serie;
+    if (!nombres[serie]?.[String(t.temporada)]) faltan.add(`${serie} T${t.temporada}`);
+  }
+  assert.deepEqual([...faltan], []);
 });
