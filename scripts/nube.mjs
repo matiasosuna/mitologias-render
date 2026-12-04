@@ -449,7 +449,8 @@ function completarYT(tipo, cuantos = Infinity) {
       if (tipo === 'lista') {
         const lista = listaEpisodioId(p.id);
         if (!lista) throw new Error(`sin lista: falta el nombre de su temporada en src/videos/temporadas.json`);
-        args = [lista];
+        const ep = leerJSON('src/videos/titulos.json', {})[p.id]?.episodio;
+        args = [lista, ...(ep ? [`pos=${ep - 1}`] : [])];
       } else {
         asegurarEpisodio(p.id);
         const srts = ['en', 'es'].map((l) => {
@@ -465,7 +466,8 @@ function completarYT(tipo, cuantos = Infinity) {
       console.log(`YouTube completado (${tipo}) ${p.id}: ${s.replace(/\n/g, ' · ') || 'sin lista'}`);
     } catch (e) {
       const t = `${e.stderr ?? ''}${e.message}`;
-      console.log(`YouTube completar (${tipo}) ${p.id}: ${t.match(/quotaExceeded|exceeded your/)?.[0] ?? t.slice(0, 200)}; sigue en la próxima corrida`);
+      const motivo = t.match(/quotaExceeded|exceeded your/)?.[0] ?? t.split('\n').find((l) => / → \d{3} /.test(l))?.slice(0, 300) ?? t.slice(0, 200);
+      console.log(`YouTube completar (${tipo}) ${p.id}: ${motivo}; sigue en la próxima corrida`);
       if (/quotaExceeded|exceeded your/.test(t)) return;
     }
   }

@@ -149,10 +149,18 @@ else if (cmd === 'videos') {
 } else if (cmd === 'completar') {
   // Lo que le falte a un video ya subido: estar en su lista ('-' = sin lista) y los subtítulos dados (idioma=archivo). No repite
   // nada: mira antes. Cuesta 1 + 50 (lista) y 50 + 400 por idioma que falte.
-  const [video, lista, ...srts] = a;
+  // pos=N (opcional): lugar en la lista (episodio - 1), así un video que entra tarde no queda al final
+  const [video, lista, ...resto] = a;
+  const pos = resto.find((x) => x.startsWith('pos='))?.slice(4), srts = resto.filter((x) => !x.startsWith('pos='));
   if (lista && lista !== '-') {
-    const ya = await api('GET', '/playlistItems', { query: { part: 'id', playlistId: lista, videoId: video } });
-    if (!ya.items.length) await api('POST', '/playlistItems', { query: { part: 'snippet' }, json: { snippet: { playlistId: lista, resourceId: { kind: 'youtube#video', videoId: video } } } });
+    // una lista recién creada puede tardar unos segundos en existir para playlistItems (404): reintenta
+    const conEspera = async (f) => { for (let i = 0; ; i++) { try { return await f(); } catch (e) { if (e.status !== 404 || i >= 4) throw e; await new Promise((r) => setTimeout(r, 6000)); } } };
+    const ya = await conEspera(() => api('GET', '/playlistItems', { query: { part: 'id', playlistId: lista, videoId: video } }));
+    if (!ya.items.length) {
+      let position;
+      if (pos !== undefined) { const n = (await api('GET', '/playlists', { query: { part: 'contentDetails', id: lista } })).items?.[0]?.contentDetails?.itemCount ?? 0; position = Math.min(Number(pos), n); }
+      await conEspera(() => api('POST', '/playlistItems', { query: { part: 'snippet' }, json: { snippet: { playlistId: lista, ...(position !== undefined ? { position } : {}), resourceId: { kind: 'youtube#video', videoId: video } } } }));
+    }
     console.log(`lista ok: ${video}${ya.items.length ? ' (ya estaba)' : ''}`);
   }
   if (srts.length) {
