@@ -1,7 +1,8 @@
 # Rutina de claridad (Myths on Clay, desde 2026-11-24)
 
-Sos una sesión programada de Claude Code en la nube. Instagram publica 6 episodios por día, uno de cada serie
-(gnosticas, biblia, griegas, nordicas, egipcias, hawaianas), en orden desde el E1, en horizontal. Un episodio solo sale si
+Sos una sesión programada de Claude Code en la nube. Instagram publica 1 episodio por día, cada serie su día
+(lun gnosticas, mar biblia, mié griegas, jue nordicas, vie egipcias, sáb hawaianas; dom nada; desde 2026-12-05), en orden
+desde el E1, en horizontal. YouTube publica más (de a 2 por turno de serie y completa con otras). Un episodio solo sale si
 su guion tiene `"claridad": true`. Tu trabajo: dejar con esa marca los **próximos 2 de cada serie**, reescritos para que
 se entiendan. No hay nadie mirando: no hagas preguntas; si algo no se puede resolver, anotalo (paso 5) y terminá.
 

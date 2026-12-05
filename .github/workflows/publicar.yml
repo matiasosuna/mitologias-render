@@ -11,6 +11,7 @@
 # A mano: gh workflow run publicar -R matiasosuna/mitologias-render
 # Desde 2026-11-27 también YouTube (el mismo horizontal, desde el E1; lo de antes quedó privado). Desde 2026-11-24 (Matías: solo Instagram, horizontal): publica Instagram, el episodio horizontal 16:9, uno de cada serie en
 # su turno (cola.mjs SERIE_HST) y solo si su guion tiene "claridad": true. El paso de TikTok queda con if: false.
+# Desde 2026-12-05 Instagram: 1 por día, cada serie su día de la semana (cola.mjs DIA_IG), en el turno de esa serie.
 # Instagram desde cero (una vez): gh workflow run publicar -R matiasosuna/mitologias-render -f reiniciar_ig=true
 name: publicar
 on:
