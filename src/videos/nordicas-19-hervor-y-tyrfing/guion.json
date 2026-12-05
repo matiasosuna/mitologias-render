@@ -37,16 +37,16 @@
       },
       "frases": [
         {
-          "es": "La vez pasada, un héroe muerto volvió de su tumba por una última noche con la mujer que amaba.",
-          "en": "Last time, a dead hero came back from his grave for one last night with the woman he loved."
+          "en": "Hervor was a young woman who wanted her dead father's sword.",
+          "es": "Hervor era una joven que quería la espada de su padre muerto."
         },
         {
-          "es": "Hoy, otro muerto hablará desde su tumba. Su hija quiere su espada, una espada maldita por los enanos.",
-          "en": "Today, another dead man will speak from his grave. His daughter wants his sword, a sword cursed by dwarves."
+          "en": "Her father, Angantyr, lay in a grave on an island, with the sword Tyrfing beside him.",
+          "es": "Su padre, Angantyr, yacía en una tumba en una isla, con la espada Tyrfing a su lado."
         },
         {
-          "es": "Se llamaba Tyrfing. Y su historia empieza con un rey codicioso.",
-          "en": "Its name was Tyrfing. And its story begins with a greedy king."
+          "en": "Dwarves had cursed that sword. Its story begins with a king named Svafrlami.",
+          "es": "Unos enanos habían maldecido esa espada. Su historia empieza con un rey llamado Svafrlami."
         }
       ],
       "elementos": [
@@ -74,38 +74,6 @@
       ],
       "actores": [
         {
-          "id": "helgi",
-          "como": "helgi_oficial",
-          "x": 900,
-          "capa": "fondo",
-          "rotulo": "HELGI",
-          "props": {
-            "piel": "#4E6E8A",
-            "contorno": true,
-            "escudo": false,
-            "objeto": null
-          },
-          "visible": false,
-          "pasos": [
-            {
-              "en": 0.1,
-              "hace": "aparece",
-              "con": "luz"
-            },
-            {
-              "en": 0.4,
-              "hace": "camina",
-              "a": 1400,
-              "dur": 0.5
-            },
-            {
-              "en": 0.95,
-              "hace": "desaparece",
-              "con": "humo"
-            }
-          ]
-        },
-        {
           "id": "hervor",
           "como": "hervor_oficial",
           "x": 500,
@@ -121,7 +89,7 @@
           "visible": false,
           "pasos": [
             {
-              "en": 1,
+              "en": 0,
               "hace": "entra",
               "a": 500,
               "dur": 0.5
@@ -141,7 +109,7 @@
           "como": "angantyr_oficial",
           "x": 1150,
           "mira": "izq",
-          "rotulo": "",
+          "rotulo": "ANGANTYR",
           "props": {
             "piel": "#4E6E8A",
             "contorno": true,
@@ -177,7 +145,7 @@
           "como": "svafrlami_oficial",
           "x": 1550,
           "mira": "izq",
-          "rotulo": "",
+          "rotulo": "SVAFRLAMI",
           "props": {
             "objeto": null,
             "capa": "#2B4660"
@@ -272,8 +240,8 @@
           "en": "The king trapped them with his sword. Their names were Dvalin and Durin."
         },
         {
-          "es": "Háganme una espada, dijo el rey, o morirán. La empuñadura será de oro.",
-          "en": "Make me a sword, said the king, or you will die. Its hilt must be gold."
+          "es": "Hazme una espada, dijo el rey, o morirás. Su empuñadura debe ser de oro.",
+          "en": "Make me a sword, said the king, or you will die. Its hilt, the handle, must be gold."
         },
         {
           "es": "Nunca fallará y nunca se oxidará. Cortará el hierro tan fácil como la tela.",
@@ -1436,8 +1404,8 @@
           "en": "For years, people told her that her father was a slave. Then her grandfather told her the truth."
         },
         {
-          "es": "Tu padre era Angantyr, el berserker. Hervör decidió ir a Samsø y tomar su espada.",
-          "en": "Your father was Angantyr, the berserker. Hervor decided to go to Samso, and take his sword."
+          "es": "Su abuelo le dijo que su padre era Angantyr, el berserker. Hervor decidió ir a Samso y tomar su espada.",
+          "en": "Her grandfather said her father was Angantyr, the berserker. Hervor decided to go to Samso and take his sword."
         }
       ],
       "elementos": [
@@ -1905,8 +1873,8 @@
           "en": "Hervor, my daughter, why do you call me? You are running toward your doom."
         },
         {
-          "es": "Imagina estar a solas entre tumbas en llamas, de noche. ¿Te quedarías o saldrías corriendo? Cuéntamelo en los comentarios.",
-          "en": "Imagine standing alone among burning graves, at night. Would you stay, or run? Tell me in the comments."
+          "es": "Hervor se quedó quieta entre las tumbas en llamas, y esperó su respuesta.",
+          "en": "Hervor stood still among the burning graves, and waited for his answer."
         }
       ],
       "elementos": [
@@ -2052,15 +2020,6 @@
           "x": 960,
           "y": 230,
           "hasta": 2
-        },
-        {
-          "en": 4,
-          "texto": {
-            "es": "¿TE QUEDARÍAS?",
-            "en": "WOULD YOU STAY?"
-          },
-          "x": 960,
-          "y": 230
         }
       ]
     },
@@ -2268,20 +2227,20 @@
       },
       "frases": [
         {
-          "es": "Hervör volvió entre los fuegos que se apagaban. Su barco había huido, pero ella encontró su camino.",
-          "en": "Hervor walked back through the dying fires. Her ship had fled, but she found her own way."
+          "es": "Hervor volvió caminando entre los fuegos que se apagaban. Su barco se había ido, pero encontró su propio camino.",
+          "en": "Hervor walked back through the dying fires. Her ship had left, but she found her own way."
         },
         {
-          "es": "Tyrfing pasaría a su hijo, y a los hijos de su hijo. Y la maldición del enano la seguiría siempre.",
-          "en": "Tyrfing would pass to her son, and to his sons. And the dwarf's curse would follow it every time."
+          "es": "Se llevó Tyrfing a casa. Pasó a su hijo Heidrek, y la maldición del enano la siguió.",
+          "en": "She took Tyrfing home. It passed to her son Heidrek, and the dwarf's curse followed it."
         },
         {
-          "es": "Entonces, ¿Hervör fue valiente o insensata al tomar esa espada? Cuéntamelo en los comentarios.",
-          "en": "So, was Hervor brave, or foolish, to take that sword? Tell me in the comments."
+          "es": "Así Hervor ganó la espada de su padre a los muertos, y la maldición se quedó con ella.",
+          "en": "So Hervor won her father's sword from the dead, and the curse stayed with it."
         },
         {
-          "es": "En el próximo episodio: un molino mágico que podía moler cualquier cosa. El molino Grotti.",
-          "en": "Next time: a magic mill that could grind out anything. The Mill Grotti."
+          "es": "¿Fue Hervor valiente o insensata al tomar esa espada? Cuéntanos en los comentarios.",
+          "en": "Was Hervor brave, or foolish, to take that sword? Tell us in the comments."
         }
       ],
       "elementos": [
@@ -2345,7 +2304,7 @@
           "como": "joven_nordico_2_oficial",
           "x": 1050,
           "mira": "izq",
-          "rotulo": "",
+          "rotulo": "HEIDREK",
           "props": {
             "pelo": "#E9C46A",
             "objeto": null
@@ -2365,31 +2324,6 @@
               "en": 2.6,
               "hace": "desaparece",
               "con": "humo"
-            }
-          ]
-        },
-        {
-          "id": "fenja",
-          "como": "fenja_oficial",
-          "x": 1350,
-          "mira": "izq",
-          "rotulo": "",
-          "props": {
-            "mujer": true,
-            "barba": false,
-            "objeto": null,
-            "pelo": "#5A3A1C"
-          },
-          "visible": false,
-          "pasos": [
-            {
-              "en": 3,
-              "hace": "aparece",
-              "con": "polvo"
-            },
-            {
-              "en": 3.3,
-              "hace": "golpea"
             }
           ]
         }
@@ -2416,39 +2350,18 @@
           "tipo": "chispas",
           "x": 650,
           "y": 450
-        },
-        {
-          "en": 3,
-          "tipo": "polvo",
-          "x": 1500
-        },
-        {
-          "en": 3.2,
-          "tipo": "luz",
-          "x": 1600,
-          "y": 500,
-          "dur": 0.8
         }
       ],
       "rotulos": [
         {
-          "en": 2,
+          "en": 3,
           "texto": {
             "es": "¿VALIENTE O INSENSATA?",
             "en": "BRAVE OR FOOLISH?"
           },
           "x": 960,
           "y": 230,
-          "hasta": 3
-        },
-        {
-          "en": 3,
-          "texto": {
-            "es": "PRÓXIMO: EL MOLINO GROTTI",
-            "en": "NEXT: THE MILL GROTTI"
-          },
-          "x": 960,
-          "y": 290
+          "hasta": 5
         }
       ]
     }
@@ -2484,5 +2397,6 @@
       "hasta": 3,
       "foco": 900
     }
-  ]
+  ],
+  "claridad": true
 }

@@ -54,20 +54,20 @@
       "id": "marco",
       "frases": [
         {
-          "es": "La última vez, un halcón de oro voló de regreso a Egipto, después de salvar a una princesa en una tierra lejana.",
-          "en": "Last time, a golden falcon flew home to Egypt, after saving a princess in a faraway land."
+          "en": "This old Egyptian tale was written on papyrus, a paper made from reeds.",
+          "es": "Este antiguo cuento egipcio fue escrito en papiro, un papel hecho de juncos."
         },
         {
-          "es": "El cuento de hoy se escribió en un papiro hace más de tres mil años. Trata de un príncipe con un destino terrible.",
-          "en": "Today's tale was written on a papyrus over three thousand years ago. It is about a prince with a terrible fate."
+          "en": "A king of Egypt had no son, and his heart was sad.",
+          "es": "Un rey de Egipto no tenía hijo, y su corazón estaba triste."
         },
         {
-          "es": "Hace mucho, se cuenta, hubo un rey de Egipto que no tenía ningún hijo. Su corazón estaba triste.",
-          "en": "Long ago, it is said, there was a king of Egypt who had no son. His heart was sad."
+          "en": "He asked the gods for a child.",
+          "es": "Pidió un hijo a los dioses."
         },
         {
-          "es": "Les pidió un hijo a los dioses. Ellos lo escucharon, y pronto la reina dio a luz a un niño.",
-          "en": "He asked the gods for a child. They heard him, and soon the queen gave birth to a baby boy."
+          "en": "They heard him, and soon the queen gave birth to a baby boy.",
+          "es": "Lo escucharon, y pronto la reina dio a luz a un niño."
         }
       ],
       "fondo": "palacio",
@@ -100,32 +100,6 @@
       ],
       "actores": [
         {
-          "id": "halcon",
-          "como": "halcon_egipcio_oficial",
-          "x": 300,
-          "y": 420,
-          "props": {
-            "color": "#D4A017"
-          },
-          "rotulo": "",
-          "pasos": [
-            {
-              "en": 0,
-              "hace": "aparece",
-              "con": "luz"
-            },
-            {
-              "en": 0.2,
-              "hace": "vuela",
-              "a": [
-                2200,
-                180
-              ],
-              "dur": 0.8
-            }
-          ]
-        },
-        {
           "id": "rey",
           "como": "faraon_oficial",
           "x": 1350,
@@ -133,27 +107,27 @@
           "rotulo": "THE KING",
           "pasos": [
             {
-              "en": 2,
+              "en": 1,
               "hace": "aparece"
             },
             {
-              "en": 2.1,
+              "en": 1.1,
               "hace": "sienta"
             },
             {
-              "en": 2.5,
+              "en": 1.5,
               "hace": "lamenta"
             },
             {
-              "en": 3,
+              "en": 2,
               "hace": "levantarse"
             },
             {
-              "en": 3.1,
+              "en": 2.1,
               "hace": "reza"
             },
             {
-              "en": 3.7,
+              "en": 2.7,
               "hace": "baja"
             }
           ]
@@ -209,7 +183,7 @@
           "tipo": "aclarar"
         },
         {
-          "en": 2.5,
+          "en": 1.5,
           "tipo": "oscurecer",
           "dur": 0.8,
           "intensidad": 0.25
@@ -221,18 +195,6 @@
           "y": 600,
           "dur": 1,
           "intensidad": 0.5
-        }
-      ],
-      "rotulos": [
-        {
-          "en": 1,
-          "texto": {
-            "es": "PAPIRO HARRIS 500",
-            "en": "PAPYRUS HARRIS 500"
-          },
-          "x": 960,
-          "y": 230,
-          "hasta": 2
         }
       ]
     },
@@ -764,8 +726,8 @@
       "id": "partida",
       "frases": [
         {
-          "es": "El rey pensó: si le digo que no, su corazón estará triste. Así que le mandó un cachorrito.",
-          "en": "The king thought: if I say no, his heart will be sad. So he sent the boy a little puppy."
+          "en": "The king did not want to make his son sad, so he sent him a little puppy.",
+          "es": "El rey no quería entristecer a su hijo, así que le envió un cachorro."
         },
         {
           "es": "El niño y su perro crecieron juntos. Años después, el joven le envió un mensaje a su padre.",
@@ -776,8 +738,8 @@
           "en": "\"Why keep me shut in here? My fate is already decided. Let me go and live as I wish.\""
         },
         {
-          "es": "«Que los dioses hagan su voluntad.» Así que el rey le dio un carro, armas y un sirviente.",
-          "en": "\"Let the gods do what they will.\" So the king gave him a chariot, weapons and a servant."
+          "en": "The king answered, \"Let the gods do what they will.\" So he gave him a chariot, weapons and a servant.",
+          "es": "El rey respondió: «Que los dioses hagan lo que quieran». Y le dio un carro, armas y un sirviente."
         },
         {
           "es": "El príncipe partió con su perro. Viajó hacia el norte por el desierto, y vivía de la caza.",
@@ -963,8 +925,8 @@
       "id": "torre",
       "frases": [
         {
-          "es": "Por fin llegó a Naharin, la lejana tierra del norte que visitamos la vez pasada.",
-          "en": "At last he came to Naharin, the far northern land we visited last time."
+          "en": "At last he came to Naharin, a land far to the north.",
+          "es": "Por fin llegó a Naharin, una tierra lejana en el norte."
         },
         {
           "es": "El príncipe de Naharin tenía una sola hija. Le había construido una casa con una ventana muy alta.",
@@ -1719,8 +1681,8 @@
           "en": "She woke her husband. \"Look! Your god has put one of your fates into your hands.\""
         },
         {
-          "es": "¿Tú te quedarías con el perro? Cuéntanos en los comentarios.",
-          "en": "Would you still keep the dog? Tell us in the comments."
+          "en": "So one of the prince's three fates was gone.",
+          "es": "Así, uno de los tres destinos del príncipe había desaparecido."
         }
       ],
       "fondo": "noche",
@@ -1872,16 +1834,16 @@
           "en": "Some days later, the prince went for a walk on his land. His dog went with him."
         },
         {
-          "es": "De pronto, el perro corrió tras él. El príncipe huyó, y se metió en el lago.",
-          "en": "Suddenly, the dog ran after him. The prince fled from it, and went down into the lake."
+          "en": "Suddenly, the dog ran after the prince. He fled from it, and went down into the lake.",
+          "es": "De pronto, el perro corrió tras el príncipe. Él huyó, y bajó al lago."
         },
         {
           "es": "Allí el cocodrilo lo atrapó. «Soy tu destino», dijo. «Te he seguido todo este camino.»",
           "en": "There the crocodile seized him. \"I am your fate,\" it said. \"I have followed you all this way.\""
         },
         {
-          "es": "Luego habló del espíritu del agua, como si le pidiera ayuda. Pero aquí, el papiro está roto.",
-          "en": "Then it spoke of the water spirit, as if asking for his help. But here, the papyrus is torn."
+          "en": "Then it spoke of the water spirit. But here, the papyrus is torn.",
+          "es": "Luego habló del espíritu del agua. Pero aquí el papiro está roto."
         },
         {
           "es": "La última página se perdió. Nadie sabe cómo termina la historia.",
@@ -2025,24 +1987,16 @@
       "id": "cierre",
       "frases": [
         {
-          "es": "¿Escapó el príncipe? Muchos expertos creen que sí. Los cuentos egipcios suelen terminar bien.",
-          "en": "Did the prince escape? Many experts think so. Egyptian tales usually end well."
+          "en": "The prince was fated to die by a crocodile, a snake or a dog.",
+          "es": "El príncipe estaba destinado a morir por un cocodrilo, una serpiente o un perro."
         },
         {
-          "es": "Y sus dioses ya lo habían salvado una vez, de la serpiente. Pero nunca lo sabremos con certeza.",
-          "en": "And his gods had already saved him once, from the snake. But we will never know for sure."
+          "en": "His wife saved him from the snake, but the crocodile caught him at the lake.",
+          "es": "Su esposa lo salvó de la serpiente, pero el cocodrilo lo atrapó en el lago."
         },
         {
-          "es": "¿Cómo crees que termina la historia? Escribe tu propio final en los comentarios.",
-          "en": "How do you think the story ends? Write your own ending in the comments."
-        },
-        {
-          "es": "Con este cuento termina nuestra segunda temporada de reyes, magos y viajeros.",
-          "en": "With this tale, our second season of kings, magicians and travelers comes to an end."
-        },
-        {
-          "es": "La próxima vez comienza una nueva temporada de historias egipcias. ¡Gracias por viajar con nosotros!",
-          "en": "Next time, a new season of Egyptian stories begins. Thank you for traveling with us!"
+          "en": "How do you think the story ends? Write your own ending in the comments.",
+          "es": "¿Cómo crees que termina la historia? Escribe tu propio final en los comentarios."
         }
       ],
       "fondo": "piramides",
@@ -2095,10 +2049,6 @@
               "en": 2,
               "hace": "mira",
               "a": 450
-            },
-            {
-              "en": 3,
-              "hace": "levanta"
             }
           ]
         },
@@ -2117,10 +2067,6 @@
             {
               "en": 2,
               "hace": "baja"
-            },
-            {
-              "en": 3,
-              "hace": "levanta"
             }
           ]
         },
@@ -2146,11 +2092,6 @@
               "en": 2,
               "hace": "aparece",
               "con": "sombra"
-            },
-            {
-              "en": 3,
-              "hace": "desaparece",
-              "con": "sombra"
             }
           ]
         }
@@ -2165,33 +2106,9 @@
           "tipo": "oscurecer",
           "dur": 0.8,
           "intensidad": 0.3
-        },
-        {
-          "en": 3,
-          "tipo": "luz",
-          "x": 900,
-          "y": 450,
-          "dur": 1.2,
-          "intensidad": 0.5
-        },
-        {
-          "en": 4,
-          "tipo": "estrellas",
-          "dur": 1
-        }
-      ],
-      "rotulos": [
-        {
-          "en": 3,
-          "texto": {
-            "es": "FIN DE LA TEMPORADA 2",
-            "en": "END OF SEASON 2"
-          },
-          "x": 960,
-          "y": 230,
-          "hasta": 4
         }
       ]
     }
-  ]
+  ],
+  "claridad": true
 }
