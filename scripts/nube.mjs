@@ -476,7 +476,7 @@ function completarYT(tipo, cuantos = Infinity) {
 }
 /** Vuelve a poner en cola la lista de todos los episodios ya subidos, en orden de episodio (completar mira antes: el que
  *  ya está en su lista cuesta 1 unidad). Para cuando faltaban listas de temporada. */
-export function sembrarListas() {
+export function encolarTodasLasListas() {
   const ids = leerJSON(IDS, {}), titulos = leerJSON('src/videos/titulos.json', {}), m = leerJSON(MINIS, []), fecha = new Date().toISOString();
   const viejos = archivadosYT(); // los privados de antes de YT_DESDE no van a ninguna lista (se ven como "no disponible")
   const eps = Object.keys(ids).filter((id) => titulos[id]?.temporada && !esShort(id) && !viejos.has(ids[id])).sort();
@@ -711,7 +711,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     else if (cmd === 'recuperar') recuperarIG(pos[0], a.includes('--probar'));
     else if (cmd === 'limpiar-listas') { const viejos = [...archivadosYT()]; for (const l of pos) console.log(execFileSync('node', ['scripts/youtube-api.mjs', 'quitar', l, ...viejos], { encoding: 'utf8' }).trim()); }
     else if (cmd === 'arreglar-listas') arreglarListas();
-    else if (cmd === 'completar') { if (a.includes('--sembrar') && pos[0] === 'lista') sembrarListas(); completarYT(pos[0] === 'subtitulos' ? 'subtitulos' : 'lista'); }
+    else if (cmd === 'completar') { if (a.includes('--sembrar') && pos[0] === 'lista') encolarTodasLasListas(); completarYT(pos[0] === 'subtitulos' ? 'subtitulos' : 'lista'); }
     else if (cmd === 'adelantar') await adelantar();
     else if (cmd === 'sembrar') sembrar(max);
     else throw new Error('uso: node scripts/nube.mjs cola|plan|turno <youtube|instagram|tiktok>|recuperar <serie>|completar <lista|subtitulos> [--sembrar]|adelantar|sembrar');
