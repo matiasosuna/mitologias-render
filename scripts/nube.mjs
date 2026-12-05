@@ -1,6 +1,7 @@
 // Publicación desde GitHub Actions (workflow "publicar" del repo público mitologias-render), sin la Mac.
 // UNA sola cola para YouTube, Instagram y TikTok (scripts/cola.mjs; guardada en la rama "estado" como cola-unificada.json):
-// cada turno (cada 4 h) cada plataforma publica lo que le toca según esa lista, con el mismo calendario para las tres.
+// cada turno (cada 4 h) cada plataforma publica lo que le toca según esa lista. Instagram: un video por día, cada saga su
+// día de la semana (cola.mjs › DIA_IG, desde 2026-12-05).
 // Los videos y portadas viven como assets del release "media" del repo público; si falta uno, se renderiza en la misma
 // corrida y se sube. Sus URL públicas las bajan Instagram y Buffer.
 // Uso (con NUBE=1, en Actions):
@@ -24,7 +25,7 @@ import { tieneGancho } from '../lib/marco.mjs';
 import {
   HORAS_UTC, clase, construirCola, actualizarCola, tieneYouTube, tieneInstagram, tieneTiktok,
   planTurno, SERIE_HST, estadoCola, limitar, usadas24h, esQuien, esShort, PLATAFORMAS, MAX_ALCANZAR, MAX_TIKTOK_FRENADO, TOPE_24H, TOPE_COLA_BUFFER,
-  horizontalTurno, claveHorizontal, esBiblia, ACTIVAS, proximosSerie, YT_DESDE,
+  horizontalTurno, claveHorizontal, esBiblia, ACTIVAS, proximosSerie, YT_DESDE, claseIG,
 } from './cola.mjs';
 import { tituloQuienHorizontal, listaQuien, mitologiaEn } from '../lib/quien.mjs';
 import * as yo from './nube.mjs'; // este mismo módulo, para pasárselo a buffer-tiktok (ver prepararTiktok)
@@ -349,7 +350,8 @@ const envF = () => Object.fromEntries(readFileSync('.env', 'utf8').split('\n').f
 export const listoPara = (p, listo, esClaro = claro) => (p === 'instagram' || p === 'youtube' ? (id) => listo(id) && (esShort(id) || esClaro(id)) : listo);
 /** Plan de una plataforma en este turno, ya recortado por sus topes (24 h y, en TikTok, la cola de Buffer). */
 function planDe(p, d, f = fechaTurno()) {
-  const c = clase(turnoUTC(f)), ahora = Date.now();
+  const c0 = clase(turnoUTC(f)), ahora = Date.now();
+  const c = p === 'instagram' ? claseIG(c0, inicioTurno(f)) : c0; // Instagram: 1 por día, cada saga su día (cola.mjs › DIA_IG)
   const max = p === 'tiktok' && tiktokFrenado(leerJSON(RITMO_TK, null), ahora) ? MAX_TIKTOK_FRENADO : MAX_ALCANZAR[p];
   const listo = listoPara(p, d.listo);
   const plan = planTurno({ cola: d.cola, tiene: d.tiene, plataforma: p, clase: c, listo, inicio: inicioTurno(f), max, rota: rotaCon(d.titulos) });

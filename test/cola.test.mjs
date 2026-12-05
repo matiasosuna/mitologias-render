@@ -292,3 +292,21 @@ test('recuperar Instagram: el próximo de la serie aunque la serie haya publicad
   assert.deepEqual(planRecuperar({ ...b, listo: (id) => id !== 'griegas-02-b' }).ids, []); // no saltea
   assert.throws(() => planRecuperar({ ...b, serie: 'x' }), /serie desconocida/);
 });
+
+test('Instagram: un video por día, cada saga su día de la semana (hora de Hawái)', async () => {
+  const { claseIG, serieDiaIG } = await import('../scripts/cola.mjs');
+  const turno = (iso) => Date.parse(iso);
+  // lunes 2026-12-07 en Hawái: Gnosis (00 HST = 10 UTC); las otras sagas de ese día no salen
+  assert.equal(serieDiaIG(turno('2026-12-07T10:00:00Z')), 'gnosticas');
+  assert.equal(claseIG('serie:gnosticas', turno('2026-12-07T10:00:00Z')), 'serie:gnosticas');
+  assert.equal(claseIG('serie:griegas', turno('2026-12-07T18:00:00Z')), 'nada');
+  // sábado 20 HST = domingo 06 UTC: sigue siendo sábado en Hawái → hawaianas
+  assert.equal(claseIG('serie:hawaianas', turno('2026-12-13T06:00:00Z')), 'serie:hawaianas');
+  // domingo en Hawái: nada
+  assert.equal(serieDiaIG(turno('2026-12-13T22:00:00Z')), null);
+  assert.equal(claseIG('serie:egipcias', turno('2026-12-14T02:00:00Z')), 'nada');
+  // una vez por semana cada saga, ninguna dos veces
+  const dias = [...Array(7)].map((_, i) => serieDiaIG(turno('2026-12-07T10:00:00Z') + i * 864e5)).filter(Boolean);
+  assert.deepEqual(dias.sort(), ['biblia', 'egipcias', 'gnosticas', 'griegas', 'hawaianas', 'nordicas']);
+  assert.equal(claseIG('nada', turno('2026-12-07T10:00:00Z')), 'nada');
+});

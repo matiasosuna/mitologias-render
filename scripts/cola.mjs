@@ -48,6 +48,13 @@ export const SERIE_HST = { 0: 'gnosticas', 4: 'biblia', 8: 'griegas', 12: 'nordi
 export const serieDe = (id) => id.split('-')[0];
 export const esBiblia = (id) => id.startsWith('biblia-');
 export const horaHST = (horaUTC) => (horaUTC + 14) % 24;
+/** Instagram: UN video por día y cada saga su día (Matías 2026-12-05: «un video por dia, y tener dias especificos para las
+ *  sagas»). Día de la semana en Hawái (0 = domingo: nada). Sale en el turno de esa saga (SERIE_HST), a la hora de siempre. */
+export const DIA_IG = { 1: 'gnosticas', 2: 'biblia', 3: 'griegas', 4: 'nordicas', 5: 'egipcias', 6: 'hawaianas' };
+/** Saga de Instagram del día al que pertenece un turno (inicioMs: comienzo del turno, ms UTC), o null el domingo. */
+export const serieDiaIG = (inicioMs) => DIA_IG[new Date(inicioMs - 10 * 36e5).getUTCDay()] ?? null;
+/** Clase del turno para Instagram: la de la saga solo si hoy es su día; si no, 'nada'. */
+export const claseIG = (c, inicioMs) => (c.startsWith('serie:') && c.slice('serie:'.length) === serieDiaIG(inicioMs) ? c : 'nada');
 /** 'serie:<serie>' (turno de una serie, SERIE_HST) | 'nada'. Las clases viejas ('episodio' | 'quien' | 'biblia' | 'alcanzar')
  *  siguen en planTurno pero ya no salen de acá. */
 export function clase(horaUTC) {
