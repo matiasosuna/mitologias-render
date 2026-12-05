@@ -1,0 +1,69 @@
+# Gnosis: narra y valida episodios nuevos en GitHub (lo mismo que el paso 4 de RUTINA-GNOSTICAS.md, sin la Mac).
+# Voz por voz-cpu (el motor de siempre). Si todo da verde deja VERIFICADO y sube audio + timeline + VERIFICADO como artefacto
+# "gnosis-<id>" para traerlo al repo privado. NUNCA renderiza ni publica.
+# gh workflow run gnosis-narrar.yml -R matiasosuna/mitologias-render -f ids="gnosticas-12-la-nube-de-luz"
+name: gnosis-narrar
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'ids de gnosticas separados por espacio'
+        required: true
+permissions:
+  contents: read
+  actions: write # dispara voz-cpu y baja sus artefactos
+concurrency:
+  group: gnosis-narrar
+  cancel-in-progress: false
+jobs:
+  narrar:
+    if: github.repository == 'matiasosuna/mitologias-render'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IDS: ${{ inputs.ids }}
+      VOZ_EN: chatterbox
+      VOZ_MOTOR: github
+      VOZ_TRANSPORTE: gh
+    steps:
+      - uses: actions/checkout@v4
+      - name: validar ids
+        run: |
+          for id in $IDS; do
+            case "$id" in gnosticas-*) ;; *) echo "::error::$id no es de la serie gnosticas"; exit 1 ;; esac
+            [ -f "src/videos/$id/guion.json" ] || { echo "::error::falta src/videos/$id/guion.json"; exit 1; }
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: for i in 1 2 3; do timeout 300 sudo apt-get update -q && timeout 600 sudo apt-get install -o DPkg::Lock::Timeout=60 -y -q libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2t64 fonts-noto-core ffmpeg && exit 0; echo "apt intento $i colgado"; done; exit 1
+      - name: narrar
+        run: for id in $IDS; do node scripts/motor-narrar.mjs "$id" en; done
+      - name: validar (sin audios vacíos, revisar "sin avisos", tests)
+        run: |
+          for id in $IDS; do
+            [ -z "$(find "public/audio/$id" -name '*.wav' -size 0)" ] || { echo "::error::$id tiene audios vacíos"; exit 1; }
+            out=$(node scripts/motor-revisar.mjs "$id" --sin-hoja 2>&1); echo "$out"
+            [ "$(echo "$out" | grep -v '^(sin timeline' | tail -1)" = "sin avisos" ] || { echo "::error::$id tiene avisos"; exit 1; }
+          done
+          npx tsc --noEmit -p .
+          node --test test/*.test.mjs
+      - name: VERIFICADO
+        run: for id in $IDS; do node scripts/verificado.mjs "$id"; done
+      - name: juntar
+        run: |
+          mkdir -p sube
+          for id in $IDS; do
+            mkdir -p "sube/$id"
+            cp -r "public/audio/$id" "sube/$id/audio"
+            cp "src/videos/$id/timeline.json" "src/videos/$id/VERIFICADO" "sube/$id/"
+          done
+          ls -R sube | head -50
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gnosis-narrado
+          path: sube
+          retention-days: 7
