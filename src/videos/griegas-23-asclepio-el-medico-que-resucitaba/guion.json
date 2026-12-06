@@ -17,74 +17,6 @@
  },
  "escenas": [
   {
-   "id": "gancho",
-   "fondo": "inframundo",
-   "camara": {
-    "de": 0,
-    "a": 150,
-    "zoom": [
-     1,
-     1.05
-    ]
-   },
-   "frases": [
-    {
-     "es": "La vez pasada, Orfeo no logró traer de vuelta ni a una sola persona. Pero otro hombre lo hacía casi a diario.",
-     "en": "Last time, Orpheus could not bring back even one person. But another man did it almost every day."
-    },
-    {
-     "es": "Se llamaba Asclepio. Era el mejor médico de toda Grecia, y los muertos empezaron a volver a la vida.",
-     "en": "His name was Asclepius. He was the best doctor in all of Greece, and the dead began returning to life."
-    },
-    {
-     "es": "Hades se dio cuenta de que su reino se estaba quedando vacío. Y fue a quejarse con Zeus.",
-     "en": "Hades noticed that his kingdom was growing empty. And he went to complain to Zeus."
-    }
-   ],
-   "actores": [
-    {
-     "id": "hades",
-     "como": "hades_oficial",
-     "x": 1200,
-     "mira": "izq",
-     "pasos": [
-      {
-       "en": 0,
-       "hace": "aparece"
-      },
-      {
-       "en": 1.5,
-       "hace": "enoja"
-      },
-      {
-       "en": 2,
-       "hace": "senala"
-      }
-     ],
-     "rotulo": "Hades"
-    }
-   ],
-   "efectos": [
-    {
-     "en": 0,
-     "tipo": "oscurecer",
-     "dur": 2
-    }
-   ],
-   "rotulos": [
-    {
-     "en": 0.3,
-     "texto": {
-      "es": "ASCLEPIO",
-      "en": "ASCLEPIUS"
-     },
-     "x": 960,
-     "y": 200,
-     "hasta": 2.5
-    }
-   ]
-  },
-  {
    "id": "nacimiento",
    "fondo": "noche",
    "camara": {
@@ -97,20 +29,24 @@
    },
    "frases": [
     {
-     "es": "Para entender cómo llegó a ser tan poderoso, hay que empezar por su nacimiento. Su padre era Apolo, el dios de la medicina.",
-     "en": "To see how he became so powerful, we start with his birth. His father was Apollo, god of medicine."
+     "es": "Apolo, el dios de la medicina, amaba a una mujer mortal llamada Corónide. Ella esperaba un hijo suyo.",
+     "en": "Apollo, the god of medicine, loved a mortal woman named Coronis. She was expecting his child."
     },
     {
-     "es": "Su madre era Corónide, una mortal. Según Píndaro, ella se enamoró de otro hombre, y Apolo se enteró.",
-     "en": "His mother was Coronis, a mortal. According to Pindar, she fell for another man, and Apollo found out."
+     "es": "Pero Corónide se enamoró de otro hombre. Apolo se enteró y se llenó de furia.",
+     "en": "But Coronis fell in love with another man. Apollo found out, and he was full of rage."
     },
     {
-     "es": "Corónide murió por ese castigo. Pero cuando su cuerpo ya ardía en la pira, Apolo salvó al bebé que llevaba.",
-     "en": "Coronis died because of that punishment. But as her body burned on the pyre, Apollo saved the baby she carried."
+     "es": "Corónide murió por ese castigo. Cuando su cuerpo ardía en la pira, el fuego del funeral, Apolo salvó al bebé.",
+     "en": "Coronis died because of that punishment. As her body burned on the pyre, the funeral fire, Apollo saved the baby."
     },
     {
-     "es": "Era Asclepio, y Apolo se lo entregó a Quirón, un sabio centauro que vivía en una cueva del monte Pelión.",
-     "en": "It was Asclepius, and Apollo gave him to Chiron, a wise centaur who lived in a cave on Mount Pelion."
+     "es": "El bebé era Asclepio. Apolo se lo entregó a Quirón, un sabio centauro, mitad hombre y mitad caballo.",
+     "en": "The baby was Asclepius. Apollo gave him to Chiron, a wise centaur, who is half man and half horse."
+    },
+    {
+     "es": "Quirón vivía en una cueva del monte Pelión.",
+     "en": "Chiron lived in a cave on Mount Pelion."
     }
    ],
    "actores": [
@@ -195,16 +131,16 @@
    },
    "frases": [
     {
-     "es": "Quirón le enseñó todo lo que sabía sobre las plantas y las medicinas. El niño aprendía muy rápido.",
-     "en": "Chiron taught him everything he knew about plants and medicine. The boy learned very fast."
+     "es": "Quirón le enseñó a Asclepio todo sobre las plantas y las medicinas. El niño aprendía muy rápido.",
+     "en": "Chiron taught Asclepius everything about plants and medicine. The boy learned very fast."
     },
     {
-     "es": "Pronto, Asclepio superó a su maestro. Curaba fiebres, heridas y enfermedades que nadie entendía.",
-     "en": "Soon Asclepius surpassed his teacher. He cured fevers, wounds and illnesses no one understood."
+     "es": "Pronto Asclepio fue mejor que su maestro. Curaba fiebres, heridas y enfermedades que nadie entendía.",
+     "en": "Soon Asclepius was better than his teacher. He cured fevers, wounds and illnesses no one understood."
     },
     {
-     "es": "En un relato antiguo, vio una serpiente traer una hierba a otra serpiente muerta, y la revivió. Él aprendió el secreto.",
-     "en": "In one old tale, he saw a snake bring a herb to a dead snake and revive it. He learned the secret."
+     "es": "En un relato antiguo, vio a una serpiente traer una hierba a otra serpiente muerta, y la revivió. Así Asclepio aprendió el secreto.",
+     "en": "In one old tale, he saw a snake bring a herb to a dead snake and revive it. So Asclepius learned the secret."
     },
     {
      "es": "Por eso su símbolo es un bastón con una serpiente enroscada. Aún hoy lo usan los médicos.",
@@ -303,20 +239,20 @@
    },
    "frases": [
     {
-     "es": "Atenea, la diosa de la sabiduría, también lo ayudó. Le dio dos frascos con sangre de la Gorgona Medusa.",
-     "en": "Athena, goddess of wisdom, helped him too. She gave him two vials of blood from the Gorgon Medusa."
+     "es": "Atenea, la diosa de la sabiduría, también ayudó a Asclepio. Le dio dos frascos con sangre de Medusa, una Gorgona, un monstruo.",
+     "en": "Athena, goddess of wisdom, also helped Asclepius. She gave him two vials of blood from Medusa, a Gorgon, a monster."
     },
     {
-     "es": "Según Apolodoro, la sangre del lado izquierdo mataba. La del lado derecho curaba, e incluso podía devolver la vida.",
-     "en": "According to Apollodorus, the blood from the left side killed. The blood from the right side healed, and could even restore life."
+     "es": "La sangre del lado izquierdo de Medusa mataba. La del lado derecho curaba, e incluso podía devolver la vida.",
+     "en": "The blood from Medusa's left side killed. The blood from her right side healed, and could even restore life."
     },
     {
-     "es": "Con ese don, Asclepio dejó de curar solo a los enfermos. Empezó a resucitar a los muertos.",
-     "en": "With that gift, Asclepius no longer healed only the sick. He began to raise the dead."
+     "es": "Con ese don, Asclepio no curaba solo a los enfermos. Empezó a resucitar a los muertos.",
+     "en": "With that gift, Asclepius did not heal only the sick. He began to raise the dead."
     },
     {
-     "es": "Los relatos nombran a varios que volvieron a la vida, entre ellos Hipólito, un joven príncipe de Atenas.",
-     "en": "The tales name several who returned to life, among them Hippolytus, a young prince of Athens."
+     "es": "Los relatos nombran a varios, entre ellos Hipólito, un joven príncipe de Atenas.",
+     "en": "The tales name several, among them Hippolytus, a young prince of Athens."
     }
    ],
    "actores": [
@@ -388,6 +324,79 @@
    ]
   },
   {
+   "id": "hades",
+   "fondo": "inframundo",
+   "camara": {
+    "de": 0,
+    "a": 150,
+    "zoom": [
+     1,
+     1.05
+    ]
+   },
+   "frases": [
+    {
+     "es": "Pronto los muertos volvían a la vida. Hades, el dios de los muertos, vio que su reino se vaciaba.",
+     "en": "Soon the dead were returning to life. Hades, god of the dead, saw his kingdom growing empty."
+    },
+    {
+     "es": "Hades se enojó, así que fue a quejarse con Zeus, el rey de los dioses.",
+     "en": "Hades was angry, so he went to complain to Zeus, king of the gods."
+    },
+    {
+     "es": "Zeus lo escuchó. Él también temía que, si los humanos escapaban de la muerte, el orden del mundo se rompiera.",
+     "en": "Zeus listened. He too feared that if humans escaped death, the order of the world would break."
+    }
+   ],
+   "actores": [
+    {
+     "id": "hades",
+     "como": "hades_oficial",
+     "x": 1300,
+     "mira": "izq",
+     "pasos": [
+      {
+       "en": 0,
+       "hace": "aparece"
+      },
+      {
+       "en": 1,
+       "hace": "enoja"
+      },
+      {
+       "en": 1.5,
+       "hace": "senala"
+      }
+     ],
+     "rotulo": "Hades"
+    },
+    {
+     "id": "zeus",
+     "como": "zeus_oficial",
+     "x": 700,
+     "mira": "der",
+     "pasos": [
+      {
+       "en": 1.5,
+       "hace": "aparece"
+      },
+      {
+       "en": 2,
+       "hace": "asiente"
+      }
+     ],
+     "rotulo": "Zeus"
+    }
+   ],
+   "efectos": [
+    {
+     "en": 0,
+     "tipo": "oscurecer",
+     "dur": 2
+    }
+   ]
+  },
+  {
    "id": "zeus",
    "fondo": "olimpo",
    "camara": {
@@ -400,20 +409,20 @@
    },
    "frases": [
     {
-     "es": "Zeus no estaba contento. Si los hombres podían escapar de la muerte, el orden del mundo se rompía.",
-     "en": "Zeus was not pleased. If humans could escape death, the order of the world would break."
+     "es": "En una versión antigua, Asclepio aceptó oro por devolverle la vida a un hombre. Ese fue el límite.",
+     "en": "In one old version, Asclepius took gold to bring a man back to life. That was the limit."
     },
     {
-     "es": "En una versión de Píndaro, Asclepio aceptó oro a cambio de revivir a un hombre. Eso fue el límite.",
-     "en": "In one version by Pindar, Asclepius took gold in exchange for reviving a man. That was the limit."
+     "es": "Así que Zeus lanzó un rayo desde el cielo.",
+     "en": "So Zeus hurled a thunderbolt from the sky."
     },
     {
-     "es": "Zeus lanzó un rayo desde el cielo. Asclepio cayó muerto en el acto.",
-     "en": "Zeus hurled a thunderbolt from the sky. Asclepius fell dead on the spot."
+     "es": "Asclepio cayó muerto en el acto.",
+     "en": "Asclepius fell dead on the spot."
     },
     {
-     "es": "Era un castigo duro, pero Zeus decía que nadie, ni siquiera un dios, podía cambiar las reglas de la vida y la muerte.",
-     "en": "It was a harsh punishment, but Zeus held that no one, not even a god, could change the rules of life and death."
+     "es": "Fue un castigo duro. Pero Zeus sostenía que nadie, ni siquiera un dios, podía cambiar las reglas de la vida y la muerte.",
+     "en": "It was a harsh punishment. But Zeus held that no one, not even a god, could change the rules of life and death."
     }
    ],
    "actores": [
@@ -504,15 +513,15 @@
    },
    "frases": [
     {
-     "es": "Apolo se llenó de dolor y de rabia por la muerte de su hijo. Mató a los Cíclopes, que habían forjado el rayo.",
-     "en": "Apollo was filled with grief and rage at his son’s death. He killed the Cyclopes, who had forged the thunderbolt."
+     "es": "Apolo sintió dolor y rabia por la muerte de su hijo. Mató a los Cíclopes, los gigantes que habían forjado el rayo de Zeus.",
+     "en": "Apollo felt grief and rage at his son's death. He killed the Cyclopes, the giants who had forged Zeus's thunderbolt."
     },
     {
-     "es": "Zeus lo castigó: Apolo tuvo que servir un año como pastor del rey Admeto, en Tesalia.",
-     "en": "Zeus punished him: Apollo had to serve a year as a shepherd for King Admetus in Thessaly."
+     "es": "Zeus castigó a Apolo. Por un año tuvo que trabajar como pastor del rey Admeto, en Tesalia.",
+     "en": "Zeus punished Apollo. For one year he had to work as a shepherd for King Admetus in Thessaly."
     },
     {
-     "es": "Después Zeus se ablandó. Puso a Asclepio entre las estrellas, en la constelación del Serpentario.",
+     "es": "Más tarde Zeus se ablandó. Puso a Asclepio entre las estrellas, en la constelación de Ofiuco, el portador de la serpiente.",
      "en": "Later Zeus softened. He placed Asclepius among the stars, in the constellation Ophiuchus, the serpent bearer."
     }
    ],
@@ -576,16 +585,16 @@
      "en": "Asclepius died, but his work went on. The Greeks built healing temples everywhere. The most famous was at Epidaurus."
     },
     {
-     "es": "Los enfermos dormían allí una noche. Soñaban con el dios, y al despertar, muchos decían estar curados.",
+     "es": "Los enfermos dormían allí una noche. Soñaban con el dios, y al despertar muchos decían estar curados.",
      "en": "The sick slept there for a night. They dreamed of the god, and when they woke, many said they were healed."
     },
     {
-     "es": "Sus hijas fueron Higía, diosa de la salud, y Panacea, diosa de la cura. De sus nombres vienen las palabras higiene y panacea.",
-     "en": "His daughters were Hygieia, goddess of health, and Panacea, goddess of the cure. From their names we get the words hygiene and panacea."
+     "es": "Sus hijas eran Higía, la diosa de la salud, y Panacea, la diosa de la cura.",
+     "en": "His daughters were Hygieia, goddess of health, and Panacea, goddess of the cure."
     },
     {
-     "es": "Se cuenta que Sócrates, antes de morir, dijo que le debían un gallo a Asclepio. Era una ofrenda de gratitud.",
-     "en": "It is told that Socrates, just before dying, said they owed a rooster to Asclepius. It was an offering of thanks."
+     "es": "Se cuenta que Sócrates, un famoso pensador griego, dijo antes de morir que le debían un gallo a Asclepio. Era una ofrenda de agradecimiento.",
+     "en": "It is told that Socrates, a famous Greek thinker, said just before dying that they owed a rooster to Asclepius. It was an offering of thanks."
     }
    ],
    "actores": [
@@ -676,16 +685,16 @@
    },
    "frases": [
     {
-     "es": "¿Crees que Zeus hizo bien en detener a Asclepio? Cuéntanos en los comentarios.",
+     "es": "Así, Asclepio fue un médico tan bueno que devolvía la vida a los muertos, y Zeus lo mató por eso.",
+     "en": "So Asclepius became so good a doctor that he raised the dead, and Zeus killed him for it."
+    },
+    {
+     "es": "Los griegos lo honraron con templos de curación, y su bastón sigue siendo el símbolo de los médicos.",
+     "en": "The Greeks honored him with healing temples, and his staff is still the doctors' symbol."
+    },
+    {
+     "es": "¿Crees que Zeus tuvo razón al detener a Asclepio? Cuéntanos en los comentarios.",
      "en": "Do you think Zeus was right to stop Asclepius? Tell us in the comments."
-    },
-    {
-     "es": "En el próximo episodio, el amor llega al mundo de los mortales, y una joven tiene que superar cuatro pruebas imposibles.",
-     "en": "In the next episode, love enters the mortal world, and a young woman must pass four impossible trials."
-    },
-    {
-     "es": "En el próximo episodio: Eros y Psique.",
-     "en": "Next time: Eros and Psyche."
     }
    ],
    "actores": [
@@ -718,18 +727,6 @@
      "x": 1100,
      "y": 300,
      "dur": 1.5
-    }
-   ],
-   "rotulos": [
-    {
-     "en": 2,
-     "texto": {
-      "es": "EROS Y PSIQUE",
-      "en": "EROS AND PSYCHE"
-     },
-     "x": 960,
-     "y": 200,
-     "hasta": 4
     }
    ]
   }
@@ -765,5 +762,6 @@
    "hasta": 3,
    "foco": 1200
   }
- ]
+ ],
+ "claridad": true
 }
