@@ -36,20 +36,20 @@
       },
       "frases": [
         {
-          "es": "Starkad fue un gran guerrero del norte, nieto de un gigante.",
-          "en": "Starkad was a great warrior of the north, the grandson of a giant."
+          "es": "La vez pasada, un molino mágico molió tanta sal que hundió un barco, y el mar quedó salado.",
+          "en": "Last time, a magic mill ground so much salt that it sank a ship, and made the sea salty."
         },
         {
-          "es": "Odín, el jefe de los dioses, le dio muchos dones.",
-          "en": "Odin, the chief of the gods, gave him many gifts."
+          "es": "Hoy contamos la última historia de esta temporada, Héroes del Norte.",
+          "en": "Today we tell the last story of this season, Heroes of the North."
         },
         {
-          "es": "Pero Thor, el dios del trueno, maldijo cada uno de esos dones.",
-          "en": "But Thor, the god of thunder, cursed every one of those gifts."
+          "es": "Es sobre un guerrero cuya vida entera decidieron los dioses en una sola noche.",
+          "en": "It is about a warrior whose whole life was decided by the gods, in a single night."
         },
         {
-          "es": "Así empezó su vida, decidida por los dioses en una sola noche.",
-          "en": "So the gods decided his whole life in a single night."
+          "es": "Se llamaba Starkad.",
+          "en": "His name was Starkad."
         }
       ],
       "elementos": [
@@ -65,6 +65,31 @@
       ],
       "actores": [
         {
+          "id": "fenja",
+          "como": "fenja_oficial",
+          "x": 900,
+          "escala": 0.9,
+          "rotulo": "",
+          "props": {
+            "mujer": true,
+            "barba": false,
+            "objeto": null,
+            "ropa": "corta",
+            "pelo": "#B5452A"
+          },
+          "pasos": [
+            {
+              "en": 0.1,
+              "hace": "golpea"
+            },
+            {
+              "en": 0.5,
+              "hace": "desaparece",
+              "con": "agua"
+            }
+          ]
+        },
+        {
           "id": "odin",
           "como": "odin_oficial",
           "x": 650,
@@ -73,11 +98,12 @@
           "visible": false,
           "pasos": [
             {
-              "en": 1,
-              "hace": "aparece"
+              "en": 1.9,
+              "hace": "aparece",
+              "con": "luz"
             },
             {
-              "en": 1.3,
+              "en": 2.3,
               "hace": "levanta"
             }
           ]
@@ -92,11 +118,12 @@
           "visible": false,
           "pasos": [
             {
-              "en": 2,
-              "hace": "aparece"
+              "en": 2.1,
+              "hace": "aparece",
+              "con": "luz"
             },
             {
-              "en": 2.4,
+              "en": 2.5,
               "hace": "golpea"
             }
           ]
@@ -115,11 +142,12 @@
           "visible": false,
           "pasos": [
             {
-              "en": 0,
-              "hace": "aparece"
+              "en": 3,
+              "hace": "aparece",
+              "con": "luz"
             },
             {
-              "en": 0.5,
+              "en": 3.3,
               "hace": "levanta"
             }
           ]
@@ -152,7 +180,17 @@
       ],
       "rotulos": [
         {
-          "en": 0.2,
+          "en": 1,
+          "texto": {
+            "es": "HÉROES DEL NORTE: LA ÚLTIMA HISTORIA",
+            "en": "HEROES OF THE NORTH: THE LAST STORY"
+          },
+          "x": 960,
+          "y": 230,
+          "hasta": 2
+        },
+        {
+          "en": 3,
           "texto": {
             "es": "STARKAD",
             "en": "STARKAD"
@@ -183,8 +221,8 @@
           "en": "When he was a small boy, his father was killed. An old man called Horsehair Grani took him in."
         },
         {
-          "es": "Ese anciano era Odín, el jefe de los dioses, disfrazado.",
-          "en": "That old man was really Odin, the chief of the gods, in disguise."
+          "es": "Nadie sabía quién era en verdad ese anciano.",
+          "en": "No one knew who this old man really was."
         },
         {
           "es": "Starkad se hizo un gran guerrero. Luchó junto a un joven rey, Víkar, y se volvió su mejor amigo.",
@@ -379,8 +417,8 @@
         {
           "en": 2,
           "texto": {
-            "es": "GRANI ES ODÍN",
-            "en": "GRANI IS ODIN"
+            "es": "¿QUIÉN ERA GRANI?",
+            "en": "WHO WAS GRANI?"
           },
           "x": 960,
           "y": 230,
@@ -611,16 +649,16 @@
           "en": "They rowed to an island, and walked into a clearing in the forest."
         },
         {
-          "es": "Once hombres estaban sentados allí en sillas. Una silla número doce, la más alta, estaba vacía.",
-          "en": "Eleven men sat there on chairs. A twelfth chair, the highest of all, stood empty."
+          "es": "Allí había once hombres sentados en sillas. Una silla número doce estaba vacía, la más alta de todas.",
+          "en": "Eleven men sat there on chairs. A twelfth chair stood empty, the highest of all."
         },
         {
-          "es": "Grani se sentó en ella. Todos lo saludaron como Odín, el jefe de los dioses.",
-          "en": "Grani sat down in it. All the others greeted him as Odin, the chief of the gods."
+          "es": "Grani se sentó en ella. Y todos los demás lo saludaron como Odín.",
+          "en": "Grani sat down in it. And all the others greeted him as Odin."
         },
         {
-          "es": "Los otros también eran dioses. Esa noche iban a decidir el destino de Starkad.",
-          "en": "The others were gods too. Tonight, they would decide Starkad's fate."
+          "es": "El anciano había sido Odín desde el principio. Los otros eran dioses. Esa noche decidirían el destino de Starkad.",
+          "en": "The old man had been Odin all along. The others were gods. Tonight, they would decide Starkad's fate."
         }
       ],
       "elementos": [
@@ -1084,6 +1122,10 @@
         {
           "es": "Todos los dioses estuvieron de acuerdo. Todo lo dicho esa noche se cumpliría.",
           "en": "Then all the gods agreed. Everything said that night would come true."
+        },
+        {
+          "es": "¿Aceptarías los dones de Odín, si vinieran con las maldiciones de Thor? Cuéntamelo en los comentarios.",
+          "en": "Would you take Odin's gifts, if Thor's curses came with them? Tell me in the comments."
         }
       ],
       "elementos": [
@@ -1325,6 +1367,15 @@
           "x": 960,
           "y": 230,
           "hasta": 4
+        },
+        {
+          "en": 5,
+          "texto": {
+            "es": "¿LOS ACEPTARÍAS?",
+            "en": "WOULD YOU ACCEPT?"
+          },
+          "x": 960,
+          "y": 230
         }
       ]
     },
@@ -1341,8 +1392,8 @@
       },
       "frases": [
         {
-          "es": "De vuelta en el barco, Grani, que en realidad era Odín, sonrió. Ahora me debes, hijo mío, dijo.",
-          "en": "Back at the boat, Grani, who was really Odin, smiled. Now you owe me, my son, he said."
+          "es": "De vuelta en el bote, Grani sonrió. Ahora me debes algo, hijo mío, dijo.",
+          "en": "Back at the boat, Grani smiled. Now you owe me, my son, he said."
         },
         {
           "es": "Mándame al rey Víkar. Ese es mi precio.",
@@ -2257,16 +2308,24 @@
       },
       "frases": [
         {
-          "es": "Así, Odín le dio a Starkad grandes dones, y Thor maldijo cada uno.",
-          "en": "So Odin gave Starkad great gifts, and Thor cursed every one."
+          "es": "Starkad tuvo todos los dones que un guerrero podía desear. Pero cada don venía con una maldición.",
+          "en": "Starkad had every gift a warrior could want. But every gift came with a curse."
         },
         {
-          "es": "Starkad vivió tres vidas. Entregó a su amigo, el rey Vikar, a Odín, y al final eligió su propia muerte con la espada.",
-          "en": "Starkad lived three lifetimes. He gave his friend, King Vikar, to Odin, and at the end he chose his own death by the sword."
+          "es": "Entonces, ¿Starkad fue un héroe o un villano? Cuéntamelo en los comentarios.",
+          "en": "So, was Starkad a hero, or a villain? Tell me in the comments."
         },
         {
-          "es": "¿Fue Starkad un héroe o un villano? Cuéntanos en los comentarios.",
-          "en": "Was Starkad a hero, or a villain? Tell us in the comments."
+          "es": "Con su historia termina nuestra temporada, Héroes del Norte.",
+          "en": "With his story, our season, Heroes of the North, comes to an end."
+        },
+        {
+          "es": "Gracias por viajar con todos estos héroes.",
+          "en": "Thank you for traveling with all these heroes."
+        },
+        {
+          "es": "En el próximo episodio: una nueva temporada. Vienen más historias del norte.",
+          "en": "Next time: A New Season. More stories from the north are on their way."
         }
       ],
       "elementos": [
@@ -2294,19 +2353,111 @@
           },
           "pasos": [
             {
-              "en": 0,
-              "hace": "aparece"
+              "en": 0.2,
+              "hace": "brilla",
+              "dur": 0.6
             },
             {
-              "en": 0.5,
-              "hace": "brilla"
-            },
-            {
-              "en": 1,
+              "en": 0.7,
               "hace": "lamenta"
             },
             {
-              "en": 2,
+              "en": 3,
+              "hace": "levanta"
+            }
+          ]
+        },
+        {
+          "id": "hervor",
+          "como": "hervor_oficial",
+          "x": 750,
+          "rotulo": "HERVOR",
+          "props": {
+            "ropa": "armadura",
+            "tocado": "yelmo",
+            "escudo": true,
+            "objeto": "espada",
+            "pelo": "#E9C46A",
+            "capa": "#7A2418"
+          },
+          "visible": false,
+          "pasos": [
+            {
+              "en": 2.1,
+              "hace": "aparece",
+              "con": "luz"
+            },
+            {
+              "en": 3.1,
+              "hace": "levanta"
+            }
+          ]
+        },
+        {
+          "id": "volund",
+          "como": "volund_oficial",
+          "x": 1100,
+          "rotulo": "VOLUND",
+          "props": {
+            "barba": true,
+            "objeto": "martillo",
+            "ropa": "corta",
+            "pelo": "#B5452A",
+            "capa": "#7A4A2A"
+          },
+          "visible": false,
+          "pasos": [
+            {
+              "en": 2.3,
+              "hace": "aparece",
+              "con": "luz"
+            },
+            {
+              "en": 3.2,
+              "hace": "levanta"
+            }
+          ]
+        },
+        {
+          "id": "sigurd",
+          "como": "sigurd_oficial",
+          "x": 1450,
+          "mira": "izq",
+          "rotulo": "SIGURD",
+          "props": {
+            "objeto": "espada",
+            "barba": false,
+            "pelo": "#E9C46A"
+          },
+          "visible": false,
+          "pasos": [
+            {
+              "en": 2.5,
+              "hace": "aparece",
+              "con": "luz"
+            },
+            {
+              "en": 3.3,
+              "hace": "levanta"
+            }
+          ]
+        },
+        {
+          "id": "brynhild",
+          "como": "brynhild_oficial",
+          "x": 1850,
+          "mira": "izq",
+          "capa": "medio",
+          "rotulo": "BRYNHILD",
+          "visible": false,
+          "pasos": [
+            {
+              "en": 2.7,
+              "hace": "aparece",
+              "con": "luz"
+            },
+            {
+              "en": 3.4,
               "hace": "levanta"
             }
           ]
@@ -2328,6 +2479,24 @@
         {
           "en": 2,
           "tipo": "aclarar"
+        },
+        {
+          "en": 3,
+          "tipo": "estrellas",
+          "dur": 2
+        },
+        {
+          "en": 4,
+          "tipo": "luz",
+          "x": 960,
+          "y": 400,
+          "dur": 1
+        },
+        {
+          "en": 4.2,
+          "tipo": "chispas",
+          "x": 960,
+          "y": 400
         }
       ],
       "rotulos": [
@@ -2340,6 +2509,25 @@
           "x": 960,
           "y": 230,
           "hasta": 2
+        },
+        {
+          "en": 2,
+          "texto": {
+            "es": "FIN DE LA TEMPORADA",
+            "en": "END OF THE SEASON"
+          },
+          "x": 960,
+          "y": 230,
+          "hasta": 4
+        },
+        {
+          "en": 4,
+          "texto": {
+            "es": "PRÓXIMO: UNA NUEVA TEMPORADA",
+            "en": "NEXT: A NEW SEASON"
+          },
+          "x": 960,
+          "y": 290
         }
       ]
     }
@@ -2375,6 +2563,5 @@
       "hasta": 4,
       "foco": 900
     }
-  ],
-  "claridad": true
+  ]
 }
