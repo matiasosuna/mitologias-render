@@ -55,6 +55,9 @@ jobs:
       MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
       MODAL2_TOKEN_ID: ${{ secrets.MODAL2_TOKEN_ID }} # cuenta "osuna-devs" (Matías 2026-11-01): respaldo si familia llega al tope
       MODAL2_TOKEN_SECRET: ${{ secrets.MODAL2_TOKEN_SECRET }}
+      MODAL3_TOKEN_ID: ${{ secrets.MODAL3_TOKEN_ID }} # tercera cuenta (Matías 2026-12-07): respaldo si familia y osuna-devs llegan al tope
+      MODAL3_TOKEN_SECRET: ${{ secrets.MODAL3_TOKEN_SECRET }}
+      MODAL3_NOMBRE: danielglithc1aa
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -77,7 +80,12 @@ jobs:
             G2=$(MODAL_TOKEN_ID=$MODAL2_TOKEN_ID MODAL_TOKEN_SECRET=$MODAL2_TOKEN_SECRET python scripts/modal-gasto.py || echo 99); echo "Modal osuna-devs este mes: USD $G2"
             python -c "import sys; sys.exit(float('$G2') >= 29)" && { MODAL=1; echo "MODAL_CUENTA=osuna-devs" >> "$GITHUB_ENV"; echo "::notice::familia en el tope: renders en osuna-devs"; }
           fi
-          [ $MODAL = 1 ] || [ -z "$G" ] || echo "::warning::Modal ≥ USD 29 en las dos cuentas: todo a GitHub"
+          # familia y osuna-devs en el tope → tercera cuenta (si tiene claves y está por debajo de USD 29)
+          if [ $MODAL = 0 ] && [ -n "$G" ] && [ -n "$MODAL3_TOKEN_ID" ] && [ "${{ vars.MODAL_PAUSA }}" != "1" ]; then
+            G3=$(MODAL_TOKEN_ID=$MODAL3_TOKEN_ID MODAL_TOKEN_SECRET=$MODAL3_TOKEN_SECRET python scripts/modal-gasto.py || echo 99); echo "Modal $MODAL3_NOMBRE este mes: USD $G3"
+            python -c "import sys; sys.exit(float('$G3') >= 29)" && { MODAL=1; echo "MODAL_CUENTA=$MODAL3_NOMBRE" >> "$GITHUB_ENV"; echo "::notice::familia y osuna-devs en el tope: renders en $MODAL3_NOMBRE"; }
+          fi
+          [ $MODAL = 1 ] || [ -z "$G" ] || echo "::warning::Modal ≥ USD 29 en las tres cuentas: todo a GitHub"
           MODO="${{ inputs.modo || 'ventana' }}"
           if [ "$MODO" = ventana ]; then
             SERIES="${{ inputs.series || 'griegas,nordicas,egipcias,hawaianas,biblia' }}"; N=6; PRES="${{ inputs.presupuesto || '1' }}"; MOTOR="${{ inputs.motor || vars.RENDER_MOTOR || 'ventana' }}" # RENDER_MOTOR=modal: todo a Modal (Matías 2026-10-25)
@@ -108,6 +116,7 @@ jobs:
           echo "items=$ITEMS" >> "$GITHUB_OUTPUT"
           pip install -q modal
           [ "$MODAL_CUENTA" = osuna-devs ] && { export MODAL_TOKEN_ID=$MODAL2_TOKEN_ID MODAL_TOKEN_SECRET=$MODAL2_TOKEN_SECRET; echo "cuenta Modal: osuna-devs"; }
+          [ "$MODAL_CUENTA" = "$MODAL3_NOMBRE" ] && { export MODAL_TOKEN_ID=$MODAL3_TOKEN_ID MODAL_TOKEN_SECRET=$MODAL3_TOKEN_SECRET; echo "cuenta Modal: $MODAL3_NOMBRE"; }
           sudo apt-get install -y ffmpeg >/dev/null # armado del mp4 de TikTok (tapa + vertical)
           START=$(date +%s)
           if [ "${{ inputs.reusar }}" = true ]; then rc=0; echo '[]' > out/modal-fallos.json; else rc=0; MOC_ITEMS="$ITEMS" timeout 6000 modal run scripts/modal_render.py || rc=$?; fi

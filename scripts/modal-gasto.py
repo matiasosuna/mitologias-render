@@ -1,4 +1,4 @@
-# Gasto de Modal del mes en la cuenta de las claves MODAL_TOKEN_* (Myths: "familia" = renders, "osuna-devs" = voz; tope propio USD 29 c/u).
+# Gasto de Modal del mes en la cuenta de las claves MODAL_TOKEN_* (Myths: "familia" = renders, "osuna-devs" = voz, "danielglithc1aa" = tercera de respaldo; tope propio USD 29 c/u).
 # Imprime el gasto en USD. Uso (Actions): python scripts/modal-gasto.py  → "12.34"
 import datetime as d
 
