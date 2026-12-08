@@ -59,7 +59,14 @@ export function narrarEnGithub(entrada, salida) {
     for (let i = 0; i < 30 && !id; i++) { esperar(4000); id = gh(['run', 'list', '-R', REPO, '-w', 'voz-cpu', '-L', '20', '--json', 'databaseId,displayTitle', '-q', `.[] | select(.displayTitle == "voz ${clave}") | .databaseId`]).trim().split('\n')[0]; }
     if (!id) throw new Error(`voz-cpu: no apareció la corrida ${clave}`);
     console.log(`voz en GitHub: https://github.com/${REPO}/actions/runs/${id}`);
-    try { gh(['run', 'watch', id, '-R', REPO, '--exit-status', '-i', '20'], { stdio: 'ignore' }); } catch { throw new Error(`voz-cpu ${id} falló`); }
+    // 2026-12-08: `gh run watch` cortó con error en medio de una corrida que terminó bien (gnosis-narrar 48096921916):
+    // se consulta el estado cada 20 s y un error de la API solo se reintenta; falla si la corrida no termina en success.
+    let estado = '';
+    for (let i = 0; i < 540 && !estado.startsWith('completed'); i++) {
+      esperar(20000);
+      try { estado = gh(['run', 'view', id, '-R', REPO, '--json', 'status,conclusion', '-q', '.status + " " + .conclusion']).trim(); } catch { /* API: reintentar */ }
+    }
+    if (estado !== 'completed success') throw new Error(`voz-cpu ${id} falló (${estado || 'sin respuesta en 3 h'})`);
     const tmp = join(salida, `.bajando-${clave}`);
     rmSync(tmp, { recursive: true, force: true });
     gh(['run', 'download', id, '-R', REPO, '-p', `voz-${clave}-*`, '-D', tmp]);
