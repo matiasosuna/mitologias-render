@@ -98,6 +98,17 @@ test('turno de serie: el próximo de ESA serie que le falta a cada red, estricto
   assert.deepEqual(planTurno({ cola: c, tiene, plataforma: 'youtube', clase: 'nada', inicio: INICIO }).ids, []);
 });
 
+test('YouTube: la serie con prioridad (Gnosis, Matías 2026-12-08) sale entera primero; Instagram no cambia', () => {
+  const c = [ep('gnosticas-13'), ep('griegas-02'), ep('gnosticas-14'), ep('gnosticas-15'), ep('nordicas-02'), ep('gnosticas-16'), ep('gnosticas-17')];
+  const tiene = { youtube: mapa(['gnosticas-13']), instagram: mapa([]), tiktok: mapa([]) };
+  const p = (pl, s, extra = {}) => planTurno({ cola: c, tiene, plataforma: pl, clase: `serie:${s}`, inicio: INICIO, prioridad: 'gnosticas', ...extra }).ids;
+  assert.deepEqual(p('youtube', 'griegas'), ['griegas-02', 'gnosticas-14', 'gnosticas-15', 'gnosticas-16', 'gnosticas-17', 'nordicas-02']);
+  assert.deepEqual(p('youtube', 'gnosticas'), ['gnosticas-14', 'gnosticas-15', 'gnosticas-16', 'gnosticas-17', 'griegas-02', 'nordicas-02']);
+  assert.deepEqual(p('youtube', 'griegas', { listo: (id) => id !== 'gnosticas-16' }), ['griegas-02', 'gnosticas-14', 'gnosticas-15', 'nordicas-02']); // estricto: no salta el 16
+  assert.deepEqual(p('instagram', 'griegas'), ['griegas-02']); // Instagram: solo el de la serie, sin relleno ni prioridad
+  assert.deepEqual(p('youtube', 'griegas', { prioridad: null }), ['griegas-02', 'gnosticas-14', 'nordicas-02', 'gnosticas-15', 'gnosticas-16', 'gnosticas-17']); // sin prioridad: de a uno por serie
+});
+
 // ── qué tiene cada plataforma
 test('YouTube: lo de youtube-ids, con la fecha de subida del registro', () => {
   const m = tieneYouTube({ a: 'v', b: 'w' }, [{ id: 'b', fecha: '2026-10-17T10:00:00Z' }, { id: 'c', video: 'z', fecha: '2026-10-17T11:00:00Z' }]);

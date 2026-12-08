@@ -71,6 +71,11 @@ export const POR_TURNO = { youtube: 2, instagram: 1, tiktok: 1 };
 /** YouTube sin tope propio (Matías 2026-11-29: «que el tope sea más que 9, hasta que YouTube coloque un stop»): frena cuando
  *  la API dice quotaExceeded/uploadLimitExceeded (nube.mjs no marca el turno y reintenta en la corrida siguiente). */
 export const LLENAR_YT = 12;
+/** Serie que YouTube saca primero (Matías 2026-12-08, viendo Gnosis: «me priorizás la temporada entera?»): en cada turno
+ *  van primero TODOS sus episodios listos (estricto en orden, hasta LLENAR_YT) y después el relleno de siempre; `adelantar`
+ *  renderiza ADELANTAR_PRIORIDAD de ella. Instagram no cambia (1 por día, cada saga su día). null = sin prioridad. */
+export const PRIORIDAD_YT = 'gnosticas';
+export const ADELANTAR_PRIORIDAD = 6;
 export const TOPE_24H = { youtube: 100, instagram: 90, tiktok: 30 }; // IG: content_publishing_limit = 100
 export const TOPE_COLA_BUFFER = 10;
 
@@ -177,7 +182,7 @@ export function estadoCola({ cola, tiene, listo = () => true, inicio = Infinity 
 
 /** Qué publica `plataforma` en este turno (ids en orden: primero el "Who is…?", después los episodios).
  *  max: tope de episodios por turno mientras alcanza. */
-export function planTurno({ cola, tiene, plataforma, clase: c, listo = () => true, inicio = Infinity, max = MAX_ALCANZAR[plataforma], rota = () => true }) {
+export function planTurno({ cola, tiene, plataforma, clase: c, listo = () => true, inicio = Infinity, max = MAX_ALCANZAR[plataforma], rota = () => true, prioridad = PRIORIDAD_YT }) {
   const { eps, punteros, lider, parejo, antes } = estadoCola({ cola, tiene, listo, inicio });
   const ahora = (id) => tiene[plataforma].has(id);
   const ids = [];
@@ -192,11 +197,14 @@ export function planTurno({ cola, tiene, plataforma, clase: c, listo = () => tru
     // YouTube no deja lugares vacíos (Matías 2026-11-29: «no hiciste uso de nada hoy»): si esta serie no llena el turno,
     // completa con los próximos listos de las otras series, de a uno por serie y estricto en el orden de cada una, hasta LLENAR_YT.
     if (plataforma === 'youtube') {
-      const otras = Object.values(SERIE_HST).filter((o) => o !== s).map((o) => {
+      const listos = (o) => {
         const f = cola.filter((x) => x.tipo === 'episodio' && serieDe(x.id) === o && rota(x.id) && !antes(plataforma)(x.id));
         const k = f.findIndex((x) => !listo(x.id));
         return k < 0 ? f : f.slice(0, k);
-      });
+      };
+      // PRIORIDAD_YT: todos sus listos primero, en orden (si es la serie del turno, sigue después de sus 2)
+      if (prioridad) for (const x of listos(prioridad)) if (ids.length < LLENAR_YT && !ahora(x.id) && !ids.includes(x.id)) ids.push(x.id);
+      const otras = Object.values(SERIE_HST).filter((o) => o !== s).map(listos);
       for (let k = 0; k < LLENAR_YT; k++) for (const f of otras) if (f[k] && ids.length < LLENAR_YT && !ahora(f[k].id) && !ids.includes(f[k].id)) ids.push(f[k].id);
     }
     // espera: el episodio al que le toca pero no está listo (nube.mjs dice por qué: p. ej. «esperando revisión»)

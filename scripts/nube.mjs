@@ -25,7 +25,7 @@ import { tieneGancho } from '../lib/marco.mjs';
 import {
   HORAS_UTC, clase, construirCola, actualizarCola, tieneYouTube, tieneInstagram, tieneTiktok,
   planTurno, SERIE_HST, estadoCola, limitar, usadas24h, esQuien, esShort, PLATAFORMAS, MAX_ALCANZAR, MAX_TIKTOK_FRENADO, TOPE_24H, TOPE_COLA_BUFFER,
-  horizontalTurno, claveHorizontal, esBiblia, ACTIVAS, proximosSerie, YT_DESDE, claseIG,
+  horizontalTurno, claveHorizontal, esBiblia, ACTIVAS, proximosSerie, YT_DESDE, claseIG, PRIORIDAD_YT, ADELANTAR_PRIORIDAD, serieDe,
 } from './cola.mjs';
 import { tituloQuienHorizontal, listaQuien, mitologiaEn } from '../lib/quien.mjs';
 import * as yo from './nube.mjs'; // este mismo módulo, para pasárselo a buffer-tiktok (ver prepararTiktok)
@@ -664,7 +664,9 @@ function proximos(d, p, n) {
 async function adelantar(minutos = 150) {
   const d = datos(), hasta = Date.now() + minutos * 60e3;
   // el mismo horizontal sirve a Instagram y a YouTube (2026-11-27): lo próximo de las dos, sin repetir
-  const ig = [...new Set(['instagram', 'youtube'].flatMap((p) => proximosSerie({ cola: d.cola, tiene: d.tiene[p], listo: listoPara(p, d.listo), rota: rotaCon(d.titulos), n: 2 })))];
+  // PRIORIDAD_YT (cola.mjs): primero los próximos ADELANTAR_PRIORIDAD de esa serie en YouTube, así el tiempo va a ellos
+  const pri = PRIORIDAD_YT ? proximosSerie({ cola: d.cola, tiene: d.tiene.youtube, listo: listoPara('youtube', d.listo), rota: rotaCon(d.titulos), n: ADELANTAR_PRIORIDAD }).filter((id) => serieDe(id) === PRIORIDAD_YT) : [];
+  const ig = [...new Set([...pri, ...['instagram', 'youtube'].flatMap((p) => proximosSerie({ cola: d.cola, tiene: d.tiene[p], listo: listoPara(p, d.listo), rota: rotaCon(d.titulos), n: 2 }))])];
   console.log(`adelantar (Instagram y YouTube, horizontal): ${ig.join(' ') || 'nada'}`);
   const tareas = ig.map((id) => () => {
     if (assetVigente(id, 'horizontal') && hayAsset(nombreAsset(id, 'miniatura'))) return; // ya está en el release (sin bajar el video)
