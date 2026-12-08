@@ -387,7 +387,9 @@ function reintentarMiniaturas() {
     else console.log(`miniatura de ${p.id} sigue pendiente: ${String(r.stderr).match(/\d{3} .{0,160}|sin miniatura/)?.[0] ?? 'error'}`);
   }
 }
-const errorYT = (id, salida) => new Error(`YouTube ${id}: ${salida.match(/uploadLimitExceeded|quotaExceeded|Error: .{0,160}/)?.[0] ?? salida.trim().slice(-300)}`);
+// Primero la cuota (aunque venga en el cuerpo JSON de varias líneas, después de «Error: PUT /videos → 403 {»): si no, el turno
+// queda en rojo en vez de «se reintenta» (Gnosis E21, 2026-12-08). Si no es cuota, el error con el cuerpo en una línea.
+const errorYT = (id, salida) => new Error(`YouTube ${id}: ${salida.match(/uploadLimitExceeded|quotaExceeded/)?.[0] ?? (/exceeded your[\s\S]{0,80}quota/.test(salida) ? 'quotaExceeded' : null) ?? salida.match(/Error: [^\n]*(?:\n[^\n]*){0,8}/)?.[0].replace(/\s+/g, ' ').slice(0, 400) ?? salida.trim().slice(-300)}`);
 /** "Who is…?" a YouTube como Short (duplicados por título contra el canal). */
 function shortYT(id) {
   const hist = leerJSON(API, []), ids = leerJSON(IDS, {});
