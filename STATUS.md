@@ -1,13 +1,13 @@
 # Myths on Clay — estado
-_Actualizado 2026-12-10 07:24 UTC_
+_Actualizado 2026-12-11 08:56 UTC_
 
 ## Resumen
 | Qué | Estado |
 | --- | --- |
 | publicar | activado |
-| Última corrida de publicar | success · 2026-12-10 07:07 UTC |
-| Último turno registrado | 2026-12-10T06Z |
-| Próximos de la cola | nordicas-12-ragnarok<br>nordicas-13-mundo-renace<br>griegas-99-reino-de-hades<br>nordicas-99-hel<br>egipcias-99-anubis-y-la-duat |
+| Última corrida de publicar | success · 2026-12-11 08:07 UTC |
+| Último turno registrado | 2026-12-11T06Z |
+| Próximos de la cola | nordicas-13-mundo-renace<br>griegas-99-reino-de-hades<br>nordicas-99-hel<br>egipcias-99-anubis-y-la-duat<br>hawaianas-99-milu |
 | "Who is…?" listos | 20 (20 sin publicar en alguna red) |
 
 ## Temporadas
@@ -20,7 +20,7 @@ _Actualizado 2026-12-10 07:24 UTC_
 | Griegas | T2 | 10 | 10 | 5 |
 | Griegas | T3 | 6 | 6 | 0 |
 | Nórdicas | Especial Lords of the Dead | 1 | 0 | 0 |
-| Nórdicas | T1 | 13 | 13 | 11 |
+| Nórdicas | T1 | 13 | 13 | 12 |
 | Nórdicas | T2 | 8 | 8 | 0 |
 | Nórdicas | T3 | 9 | 9 | 0 |
 | Egipcias | Especial Lords of the Dead | 1 | 0 | 0 |
@@ -43,6 +43,6 @@ _Actualizado 2026-12-10 07:24 UTC_
 ## Métricas
 | Red | Métricas |
 | --- | --- |
-| YouTube | 78 suscriptores · 2162 vistas · 144 videos |
-| Instagram | 188 seguidores · 429 likes · 12.592 vistas (28 días) |
+| YouTube | 78 suscriptores · 2543 vistas · 144 videos |
+| Instagram | 190 seguidores · 438 likes · 12.816 vistas (28 días) |
 | TikTok | sin API |
