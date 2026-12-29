@@ -1,12 +1,12 @@
 # Myths on Clay — estado
-_Actualizado 2026-12-27 21:54 UTC_
+_Actualizado 2026-12-29 01:31 UTC_
 
 ## Resumen
 | Qué | Estado |
 | --- | --- |
 | publicar | activado |
-| Última corrida de publicar | success · 2026-12-27 21:07 UTC |
-| Último turno registrado | 2026-12-27T18Z |
+| Última corrida de publicar | success · 2026-12-29 01:07 UTC |
+| Último turno registrado | 2026-12-28T22Z |
 | Próximos de la cola | griegas-99-reino-de-hades<br>nordicas-99-hel<br>egipcias-99-anubis-y-la-duat<br>hawaianas-99-milu<br>griegas-15-hermes-bebe-ladron |
 | "Who is…?" listos | 20 (20 sin publicar en alguna red) |
 
@@ -38,11 +38,11 @@ _Actualizado 2026-12-27 21:54 UTC_
 | Biblia | T2 | 8 | 8 | 7 |
 | Balinesas | T1 | 12 | 0 | 0 |
 | Gnosis | T1 | 12 | 12 | 12 |
-| Gnosis | T2 | 12 | 12 | 1 |
+| Gnosis | T2 | 12 | 12 | 2 |
 
 ## Métricas
 | Red | Métricas |
 | --- | --- |
-| YouTube | 83 suscriptores · 3544 vistas · 144 videos |
-| Instagram | 205 seguidores · 377 likes · 9851 vistas (28 días) |
+| YouTube | 84 suscriptores · 3623 vistas · 144 videos |
+| Instagram | 204 seguidores · 342 likes · 8818 vistas (28 días) |
 | TikTok | sin API |
