@@ -1,12 +1,12 @@
 # Myths on Clay — estado
-_Actualizado 2026-12-30 23:18 UTC_
+_Actualizado 2026-12-31 23:09 UTC_
 
 ## Resumen
 | Qué | Estado |
 | --- | --- |
 | publicar | activado |
-| Última corrida de publicar | success · 2026-12-30 23:07 UTC |
-| Último turno registrado | 2026-12-30T22Z |
+| Última corrida de publicar | en curso · 2026-12-31 23:07 UTC |
+| Último turno registrado | 2026-12-31T22Z |
 | Próximos de la cola | griegas-99-reino-de-hades<br>nordicas-99-hel<br>egipcias-99-anubis-y-la-duat<br>hawaianas-99-milu<br>griegas-16-dioniso-dos-veces |
 | "Who is…?" listos | 20 (20 sin publicar en alguna red) |
 
@@ -21,7 +21,7 @@ _Actualizado 2026-12-30 23:18 UTC_
 | Griegas | T3 | 6 | 6 | 0 |
 | Nórdicas | Especial Lords of the Dead | 1 | 0 | 0 |
 | Nórdicas | T1 | 13 | 13 | 13 |
-| Nórdicas | T2 | 8 | 8 | 1 |
+| Nórdicas | T2 | 8 | 8 | 2 |
 | Nórdicas | T3 | 9 | 9 | 0 |
 | Egipcias | Especial Lords of the Dead | 1 | 0 | 0 |
 | Egipcias | T1 | 11 | 11 | 11 |
@@ -43,6 +43,6 @@ _Actualizado 2026-12-30 23:18 UTC_
 ## Métricas
 | Red | Métricas |
 | --- | --- |
-| YouTube | 84 suscriptores · 3678 vistas · 144 videos |
-| Instagram | 204 seguidores · 304 likes · 6938 vistas (28 días) |
+| YouTube | 84 suscriptores · 3731 vistas · 144 videos |
+| Instagram | 204 seguidores · 264 likes · 6009 vistas (28 días) |
 | TikTok | sin API |
