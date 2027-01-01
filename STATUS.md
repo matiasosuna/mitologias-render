@@ -1,12 +1,12 @@
 # Myths on Clay — estado
-_Actualizado 2026-12-31 23:09 UTC_
+_Actualizado 2027-01-01 23:15 UTC_
 
 ## Resumen
 | Qué | Estado |
 | --- | --- |
 | publicar | activado |
-| Última corrida de publicar | en curso · 2026-12-31 23:07 UTC |
-| Último turno registrado | 2026-12-31T22Z |
+| Última corrida de publicar | en curso · 2027-01-01 23:07 UTC |
+| Último turno registrado | 2027-01-01T22Z |
 | Próximos de la cola | griegas-99-reino-de-hades<br>nordicas-99-hel<br>egipcias-99-anubis-y-la-duat<br>hawaianas-99-milu<br>griegas-16-dioniso-dos-veces |
 | "Who is…?" listos | 20 (20 sin publicar en alguna red) |
 
@@ -43,6 +43,6 @@ _Actualizado 2026-12-31 23:09 UTC_
 ## Métricas
 | Red | Métricas |
 | --- | --- |
-| YouTube | 84 suscriptores · 3731 vistas · 144 videos |
-| Instagram | 204 seguidores · 264 likes · 6009 vistas (28 días) |
+| YouTube | 84 suscriptores · 3787 vistas · 144 videos |
+| Instagram | 204 seguidores · 207 likes · 4764 vistas (28 días) |
 | TikTok | sin API |
